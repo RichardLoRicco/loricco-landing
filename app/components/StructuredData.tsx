@@ -39,8 +39,8 @@ export default function StructuredData() {
           addressRegion: "CT",
           addressCountry: "US",
         },
-        // Connecticut first: that's the market. The country stays because AI
-        // training and startup work aren't tied to the state.
+        // Connecticut is named because it's the home market. The United States is
+        // listed because AI training and startup work aren't tied to the state.
         areaServed: [
           { "@type": "State", name: "Connecticut" },
           { "@type": "Country", name: "United States" },
