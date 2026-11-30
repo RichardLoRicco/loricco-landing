@@ -1,5 +1,5 @@
 export const SITE_ORIGIN = "https://loriccoandco.com" as const;
-export const SITE_NAME = "LoRicco & Co" as const;
+export const SITE_NAME = "LoRicco & Co." as const;
 export const EMAIL = "admin@loriccoandco.com" as const;
 
 /** JSON-LD node ids shared between the site-wide graph and the blog pages. */

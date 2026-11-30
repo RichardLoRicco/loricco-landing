@@ -39,10 +39,16 @@ export default function StructuredData() {
           addressRegion: "CT",
           addressCountry: "US",
         },
-        areaServed: "United States",
+        // Connecticut first: that's the market. The country stays because AI
+        // training and startup work aren't tied to the state.
+        areaServed: [
+          { "@type": "State", name: "Connecticut" },
+          { "@type": "Country", name: "United States" },
+        ],
         founder: { "@id": `${SITE}/#richard` },
         sameAs: [
           "https://x.com/richard_loricco",
+          "https://www.instagram.com/loriccoandco/",
           "https://www.tiktok.com/@loriccoandco",
           "https://www.youtube.com/@richardloricco",
           "https://linktr.ee/richardloricco",
