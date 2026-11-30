@@ -3,10 +3,10 @@ import Link from "next/link";
 import Footer from "../components/Footer";
 import PageChrome from "../components/PageChrome";
 import { formatShortDate, readingTime } from "../lib/dates";
-import { BUSINESS_ID, DEFAULT_OG_IMAGE, PERSON_ID, SITE_ORIGIN, absoluteUrl } from "../lib/site";
+import { BUSINESS_ID, DEFAULT_OG_IMAGE, PERSON_ID, SITE_NAME, SITE_ORIGIN, absoluteUrl } from "../lib/site";
 import { getAllPosts } from "@/content/posts";
 
-const TITLE = "Blog | LoRicco & Co";
+const TITLE = `Blog | ${SITE_NAME}`;
 const DESCRIPTION =
   "Working notes from Richard T. LoRicco on building websites, AI systems, and software for small firms and local businesses, and on running a one-person practice on agents.";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "/blog",
     type: "website",
-    siteName: "LoRicco & Co",
+    siteName: SITE_NAME,
     locale: "en_US",
     images: [DEFAULT_OG_IMAGE],
   },

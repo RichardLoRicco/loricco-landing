@@ -11,6 +11,7 @@ import {
   DEFAULT_OG_IMAGE,
   EMAIL,
   PERSON_ID,
+  SITE_NAME,
   SITE_ORIGIN,
   absoluteUrl,
 } from "../../lib/site";
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: post.updatedAt ?? post.publishedAt,
       authors: [AUTHOR.url],
       tags: [...post.tags],
-      siteName: "LoRicco & Co",
+      siteName: SITE_NAME,
       locale: "en_US",
       images: [DEFAULT_OG_IMAGE],
     },
