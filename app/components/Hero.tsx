@@ -16,20 +16,20 @@ export default function Hero() {
             </p>
 
             <h1 className="mt-4 max-w-[18ch] balance animate-enter enter-delay-1">
-              Websites, apps, and AI for law firms, businesses, and startups
+              Websites, software, and AI for law firms, businesses, and startups
             </h1>
 
             <p className="mt-6 max-w-[38rem] text-lg leading-relaxed text-[var(--text-secondary)] pretty">
-              LoRicco &amp; Co. is my company. As a Connecticut attorney,
-              MBA, and software engineer, I rebuild websites, build web and
-              iPhone apps, help teams put AI to work, work with startups from
-              MVP to launch, and take on technical and legal consulting for law
-              firms.
+              I am the CEO and founder of LoRicco &amp; Co. AI made writing
+              code, copy, and models fast; the harder part now is cross-domain
+              judgment without vendor handoffs. I build websites and AI systems
+              for law firms and local businesses, v1 software and strategy for
+              startups, and technical and legal consulting for counsel.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 animate-enter enter-delay-2">
               <a href={`mailto:${EMAIL}`} className="btn btn-primary">
-                Get in touch
+                Start a conversation
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -43,7 +43,7 @@ export default function Hero() {
                 </svg>
               </a>
               <a href="#work" className="btn btn-secondary">
-                See client work
+                See recent work
               </a>
             </div>
           </div>

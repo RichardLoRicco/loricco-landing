@@ -35,9 +35,9 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const TITLE = "Websites, Apps, and AI in New Haven, CT | LoRicco & Co.";
+const TITLE = "Websites, Software, and AI in New Haven, CT | LoRicco & Co.";
 const DESCRIPTION =
-  "Company of Richard T. LoRicco, a Connecticut attorney, MBA, and software engineer in New Haven building websites, apps, and AI systems for law firms, businesses, and startups.";
+  "LoRicco & Co. is the New Haven, CT company of Richard T. LoRicco: CEO and founder, Connecticut attorney, MBA, and software engineer. Websites and AI systems for law firms and local businesses, v1 software and strategy for startups, and technical and legal consulting for counsel.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://loriccoandco.com"),
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "LoRicco & Co.: Websites, apps, and AI for law firms, businesses, and startups, by Richard T. LoRicco.",
+        alt: "LoRicco & Co.: Websites, software, and AI for law firms, businesses, and startups, by Richard T. LoRicco.",
       },
     ],
   },

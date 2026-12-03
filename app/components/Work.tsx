@@ -88,7 +88,8 @@ export default function Work() {
             Recent client websites
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-[var(--text-secondary)] pretty">
-            Sites I rebuilt from scratch and continue to host and maintain.
+            Production sites rebuilt from scratch, with ongoing hosting,
+            content, and search upkeep.
           </p>
         </div>
 
@@ -133,16 +134,66 @@ export default function Work() {
           })}
         </div>
 
-        {/* Shipped iPhone apps strip */}
+        {/* AI workflows & engineering background */}
         <Reveal>
           <div className="mt-20 border-t border-[var(--rule-color)] pt-10">
+            <p className="text-sm font-medium text-[var(--text-muted)]">
+              AI workflows and engineering track record
+            </p>
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              <article className="card-surface flex flex-col p-6">
+                <p className="eyebrow-label">Production AI workflows</p>
+                <h3 className="mt-2 text-xl">
+                  Human-in-the-loop bookkeeping, invoicing, and sales-tax automation
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--text-secondary)] pretty">
+                  Scheduled AI agents reconcile Mercury bank feeds against
+                  QuickBooks, prepare client invoices, and draft monthly
+                  Connecticut sales-tax worksheets while keeping a human
+                  approval gate before anything is filed or sent.
+                </p>
+                <div className="mt-5 border-t border-[var(--border)] pt-4 text-sm font-medium">
+                  <Link
+                    href="/blog/how-i-automated-my-bookkeeping-invoicing-and-reporting"
+                    className="link-accent"
+                  >
+                    Read the walkthrough &rarr;
+                  </Link>
+                </div>
+              </article>
+
+              <article className="card-surface flex flex-col p-6">
+                <p className="eyebrow-label">Software &amp; AI infrastructure</p>
+                <h3 className="mt-2 text-xl">
+                  Full-stack systems, developer tooling, and open-source work
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--text-secondary)] pretty">
+                  Prior engineering work spans AI infrastructure and
+                  observability at Mastra, co-creating the open-source Nimbus
+                  NLP deployment framework, and contributing to Mozilla Firefox
+                  WebExtensions, alongside TypeScript, Next.js, PostgreSQL, AWS,
+                  and SwiftUI systems.
+                </p>
+                <div className="mt-5 border-t border-[var(--border)] pt-4 text-sm font-medium">
+                  <a href="#about" className="link-ink">
+                    See full background &rarr;
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Shipped iPhone apps strip */}
+        <Reveal>
+          <div className="mt-14 border-t border-[var(--rule-color)] pt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <div>
                 <h3>Shipped iPhone apps</h3>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Six live on the App Store, built and maintained in-house. I
-                  also build custom web apps, iPhone MVPs, and AI tools for
-                  founders.
+                  Six live on the App Store, designed, built, and maintained
+                  end-to-end in-house, from architecture and subscriptions
+                  through App Store review.
                 </p>
               </div>
               <Link href="/apps" className="link-accent text-sm font-medium">

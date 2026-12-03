@@ -35,7 +35,7 @@ export function GET() {
 
   const body = `# LoRicco & Co.
 
-> LoRicco & Co. is the New Haven, Connecticut company of Richard T. LoRicco, an attorney, MBA, and software engineer. He rebuilds websites, ships web and iPhone apps, trains teams on AI and builds AI workflows, takes on legal research and technical consulting for law firms, and works with startups and small businesses on strategy and product execution.
+> LoRicco & Co. is the New Haven, Connecticut company founded by Richard T. LoRicco, an attorney, MBA, and software engineer. Services span websites, search visibility, and practical AI systems for law firms and local businesses; v1 software, product execution, and business foundations for startups; and behind-the-scenes technical and legal consulting for law firms.
 
 Email: ${EMAIL}
 Base: New Haven, CT
@@ -50,12 +50,12 @@ ${[
   entry(
     "Work",
     "/#work",
-    "Recent client websites rebuilt and maintained by LoRicco & Co.: Omni Physical & Aquatic Therapy (omnicanhelp.com), The LoRicco Law Firm (loriccolaw.com), and Chaz Esposito / Mack Is Back (chazesposito.com).",
+    "Recent client websites rebuilt and maintained by LoRicco & Co.: Omni Physical & Aquatic Therapy (omnicanhelp.com), The LoRicco Law Firm (loriccolaw.com), and Chaz Esposito / Mack Is Back (chazesposito.com), alongside human-in-the-loop AI workflows and full-stack/AI infrastructure engineering.",
   ),
   entry(
     "How an engagement starts",
     "/#how-work-starts",
-    "Every engagement begins with a short call, followed by a written review or fixed-price scope before build work starts.",
+    "Every engagement begins with a discovery call, followed by a written assessment or scope with clear pricing before build work starts.",
   ),
 ].join("\n")}
 

@@ -56,7 +56,7 @@ export default function BlogIndex() {
                 Working notes
               </h1>
               <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] pretty">
-                Notes on what I&apos;m building and how I run the practice:
+                Notes on what I&apos;m building and how I run the business:
                 websites, AI workflows, iPhone apps, and the rules that apply
                 to Connecticut attorneys.
               </p>

@@ -38,27 +38,24 @@ export default function About() {
           <Reveal>
             <div className="body-serif flex flex-col gap-5 pretty">
               <p>
-                AI has made writing code, drafting copy, and building financial
-                models much faster. The harder part now is judgment across
-                domains: deciding what is worth building, spotting where an
-                output is subtly wrong, and connecting product, business, and
-                technical decisions without losing context across separate
-                vendors.
+                Most projects lose momentum in the gaps between specialties: a
+                developer who ships without understanding the business model, a
+                marketing agency writing legal copy without knowing advertising
+                rules, or a consultant handing off a deck nobody can build.
+                Working across law, finance, real estate, and software
+                engineering lets me read the rules, model the economics, and
+                write the production code myself.
               </p>
               <p>
-                Working across law, finance, business, and software engineering
-                lets me operate across that whole surface. For a law firm or
-                local business, that means one person handling the technical
-                build, the content, and the attorney-advertising rules for law
-                firms. For an early-stage startup, it means one person who can
-                scope a v1 product, ship the code, and model the business
-                without handoffs between product, finance, and engineering.
+                Based in New Haven, I work locally with Connecticut law firms
+                and businesses and remotely with founders and product teams
+                nationwide. I am admitted to practice law in Connecticut and
+                also practice at The LoRicco Law Firm in New Haven, a separate
+                business.
               </p>
               <p>
-                I am admitted to practice law in Connecticut and also practice at
-                The LoRicco Law Firm in New Haven, a separate business. On the
-                engineering side, I build full-stack web applications, native
-                iPhone apps, and production AI workflows, with past work
+                On the engineering side, I build full-stack web applications,
+                native iPhone apps, and production AI workflows, with past work
                 spanning AI infrastructure at Mastra, the open-source Nimbus NLP
                 deployment framework, and Mozilla Firefox WebExtensions.
               </p>

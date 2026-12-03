@@ -32,8 +32,8 @@ export default function Contact() {
               Start a conversation
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] pretty">
-              Send a short note with what you&apos;re working on and your general
-              timeline. I typically reply within one business day.
+              Write with what you&apos;re working on and your general timeline.
+              I typically reply within one business day.
             </p>
           </div>
 

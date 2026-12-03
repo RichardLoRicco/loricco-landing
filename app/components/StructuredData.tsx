@@ -27,7 +27,7 @@ export default function StructuredData() {
         legalName: "LoRicco & Co. LLC",
         url: SITE,
         description:
-          "LoRicco & Co. is the New Haven, Connecticut company of Richard T. LoRicco, an attorney, MBA, and software engineer. He rebuilds websites, ships web and iPhone apps, trains teams on AI and builds AI workflows, takes on legal research and technical consulting for law firms, and works with startups and small businesses on strategy and product execution.",
+          "LoRicco & Co. is the New Haven, Connecticut company founded by Richard T. LoRicco, an attorney, MBA, and software engineer. Services span websites, SEO, and AI systems for law firms and local businesses; v1 web, iPhone, and AI software and business execution for startups; and behind-the-scenes technical and legal consulting for law firms.",
         email: "admin@loriccoandco.com",
         address: {
           "@type": "PostalAddress",
@@ -65,7 +65,7 @@ export default function StructuredData() {
         "@type": "Person",
         "@id": `${SITE}/#richard`,
         name: "Richard T. LoRicco",
-        jobTitle: "Attorney, MBA, and software engineer",
+        jobTitle: "CEO and Founder; Attorney, MBA, and software engineer",
         image: `${SITE}/portrait-bw.jpg`,
         url: "https://www.richardloricco.com",
         worksFor: { "@id": `${SITE}/#business` },
