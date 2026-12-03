@@ -9,7 +9,7 @@ import { absoluteUrl } from "./lib/site";
 // that page's copy actually changes.
 const HOME_REVISED = new Date("2026-12-02T00:00:00Z");
 const SERVICES_REVISED = new Date("2026-12-02T00:00:00Z");
-const APPS_REVISED = new Date("2026-10-19T00:00:00Z");
+const APPS_REVISED = new Date("2026-12-02T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();

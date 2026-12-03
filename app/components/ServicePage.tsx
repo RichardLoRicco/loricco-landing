@@ -218,7 +218,7 @@ function StartupsProof() {
               </Link>
             </div>
 
-            <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {liveApps.map((app) => (
                 <li key={app.slug}>
                   <a

@@ -74,13 +74,13 @@ export const services: Service[] = [
     exploreLabel: "Explore websites and AI",
     ctaLabel: "Discuss websites and AI",
     summary:
-      "SEO-safe website rebuilds, ongoing local SEO and AI-search visibility, legal content drafted by a Connecticut attorney and approved by your firm, and practical AI training and workflow automations. Built by one principal who understands both the engineering and the rules.",
+      "SEO-safe website rebuilds, ongoing local SEO and AI-search visibility, attorney-drafted legal content for firm review, and practical AI training and workflow automations. Built by one principal who understands both the engineering and the rules.",
     homeNote:
       "Domain, code, content, and analytics remain in your name from day one.",
     metaTitle:
       "Websites, Search Visibility, and AI Systems for Law Firms and Businesses | LoRicco & Co.",
     metaDescription:
-      "SEO-safe website rebuilds, local SEO, AI-search visibility, legal content drafted by a Connecticut attorney and approved by your firm, and practical AI training and workflow automation for law firms and local businesses in Connecticut and beyond.",
+      "SEO-safe website rebuilds, local SEO, AI-search visibility, attorney-drafted legal content for firm review, and practical AI workflows for firms and businesses.",
     heroHeadline:
       "Websites, search visibility, and practical AI for law firms and local businesses",
     heroSubhead:

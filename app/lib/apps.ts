@@ -2,7 +2,7 @@
   The studio's app portfolio: one list read by the Studio section, the footer,
   the hero facts and the JSON-LD. Change an app here and nowhere else.
 
-  Sources (checked 2026-10-02):
+  Sources (checked 2026-12-02):
   - Live apps and release months: the public App Store lookup API.
   - In review / in development: each app's repo and its <app>.loriccoandco.com site.
   Only link a site once it answers, and only link the App Store once the
@@ -77,6 +77,40 @@ export type StudioApp = {
 
 export const apps: StudioApp[] = [
   // ── On the App Store (newest first) ──
+  {
+    slug: "quiethours",
+    name: "Quiet Hours",
+    tagline: "A clearer picture of your night.",
+    description:
+      "A bedside noise monitor that logs loud stretches overnight and turns them into a report you can share. It measures levels and never records audio.",
+    category: "Noise monitor",
+    status: "live",
+    icon: "/apps/quiethours/icon.webp",
+    iconAlt: "Quiet Hours app icon: a sound level gauge arcing from green to red",
+    color: "#4A5578",
+    siteUrl: "https://quiethours.loriccoandco.com/",
+    appStoreUrl: "https://apps.apple.com/us/app/quiet-hours-noise-monitor/id6801853805",
+    price: "Free",
+    since: "Nov 2026",
+    schemaCategory: "UtilitiesApplication",
+  },
+  {
+    slug: "snowday",
+    name: "Snow Day",
+    tagline: "Will school be cancelled tomorrow?",
+    description:
+      "Pick your town and get the odds, built from tonight's hourly snowfall, what your town usually gets, and winter weather alerts.",
+    category: "Weather",
+    status: "live",
+    icon: "/apps/snowday/icon.webp",
+    iconAlt: "Snow Day app icon: Mel the snowman in an orange beanie with a pencil nose",
+    color: "#E07A2E",
+    siteUrl: "https://snowday.loriccoandco.com/",
+    appStoreUrl: "https://apps.apple.com/us/app/snow-day-predictor-ask-mel/id6818262318",
+    price: "$2.99",
+    since: "Nov 2026",
+    schemaCategory: "WeatherApplication",
+  },
   {
     slug: "startonight",
     name: "Star Tonight",
@@ -235,34 +269,6 @@ export const apps: StudioApp[] = [
     color: "#E03A0E",
     siteUrl: "https://toucan.loriccoandco.com/",
     schemaCategory: "LifestyleApplication",
-  },
-  {
-    slug: "quiethours",
-    name: "Quiet Hours",
-    tagline: "A clearer picture of your night.",
-    description:
-      "A bedside noise monitor that logs loud stretches overnight and turns them into a report you can share. It measures levels and never records audio.",
-    category: "Noise monitor",
-    status: "development",
-    icon: "/apps/quiethours/icon.webp",
-    iconAlt: "Quiet Hours app icon: a sound level gauge arcing from green to red",
-    color: "#4A5578",
-    siteUrl: "https://quiethours.loriccoandco.com/",
-    schemaCategory: "UtilitiesApplication",
-  },
-  {
-    slug: "snowday",
-    name: "Snow Day",
-    tagline: "Will school be cancelled tomorrow?",
-    description:
-      "Pick your town and get the odds, built from tonight's hourly snowfall, what your town usually gets, and winter weather alerts.",
-    category: "Weather",
-    status: "development",
-    icon: "/apps/snowday/icon.webp",
-    iconAlt: "Snow Day app icon: Mel the snowman in an orange beanie with a pencil nose",
-    color: "#E07A2E",
-    siteUrl: "https://snowday.loriccoandco.com/",
-    schemaCategory: "WeatherApplication",
   },
   {
     slug: "tighter",
