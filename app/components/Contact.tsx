@@ -2,13 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Reveal from "./Reveal";
-
-const EMAIL = "admin@loriccoandco.com";
-const [EMAIL_USER, EMAIL_DOMAIN] = EMAIL.split("@");
+import { EMAIL } from "../lib/site";
 
 export default function Contact() {
-  // Copying "stamps" the address: its underline draws in the accent and the
-  // italic @ sets upright until the button resets (see .contact-email).
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -22,63 +18,50 @@ export default function Contact() {
       await navigator.clipboard.writeText(EMAIL);
       setCopied(true);
     } catch {
-      /* Clipboard unavailable: the address above is still a mailto link. */
+      /* Clipboard unavailable: the email address remains a mailto link. */
     }
   };
 
   return (
-    <section
-      id="contact"
-      aria-label="Contact"
-      className="relative"
-      style={{ padding: "var(--space-section) 0 6rem" }}
-    >
+    <section id="contact" aria-labelledby="contact-heading" className="section-band">
       <div className="page-gutter">
-        <div className="section-head">
-          <div>
-            <p className="section-num">04 &middot; Contact</p>
-            <h2 className="mt-3 balance">
-              Tell me what <span className="serif-italic">you&apos;re working on</span>.
-            </h2>
-          </div>
-        </div>
-
         <Reveal>
-          <div className="pt-14">
-            <p className="body-serif pretty max-w-2xl" style={{ fontSize: "1.2rem" }}>
-              Include who you are, what you need, and when you need it. A few
-              lines is enough. I&apos;ll reply with some questions, and if it
-              makes sense we&apos;ll set up a short call.
+          <div className="max-w-2xl">
+            <p className="eyebrow-label">Contact</p>
+            <h2 id="contact-heading" className="mt-2 balance">
+              Start a conversation
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] pretty">
+              Send a short note with what you&apos;re working on and your general
+              timeline. I typically reply within one business day.
             </p>
+          </div>
 
-            {/* The address itself, set large, as on the personal site. It is the mailto. */}
+          <div className="mt-8">
             <a
               href={`mailto:${EMAIL}`}
-              className="contact-email mt-10 inline-block"
+              className="contact-email inline-block"
               data-copied={copied || undefined}
             >
-              <span className="contact-email-line">
-                {EMAIL_USER}
-                <span className="contact-email-at">@</span>
-                {EMAIL_DOMAIN}
-              </span>
+              {EMAIL}
             </a>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href={`mailto:${EMAIL}`} className="btn btn-primary">
+                Open email
+              </a>
               <button type="button" onClick={copy} className="btn btn-secondary">
                 {copied ? "Copied" : "Copy address"}
               </button>
               <span role="status" className="sr-only">
                 {copied ? "Email address copied" : ""}
               </span>
-              <p className="body-serif" style={{ fontSize: "1rem" }}>
-                I usually reply within one business day.
-              </p>
             </div>
 
-            <p className="body-serif mt-8 max-w-xl" style={{ fontSize: "0.95rem", color: "var(--text-secondary)" }}>
-              Writing to me doesn&apos;t make me your lawyer. If it&apos;s about a legal
-              matter, please leave out confidential details until we&apos;ve spoken.
+            <p className="mt-8 max-w-xl border-t border-[var(--border)] pt-5 text-sm leading-relaxed text-[var(--text-muted)]">
+              Writing to me doesn&apos;t make me your lawyer. If it&apos;s about a
+              legal matter, please leave out confidential details until
+              we&apos;ve spoken.
             </p>
           </div>
         </Reveal>

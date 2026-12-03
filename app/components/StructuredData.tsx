@@ -5,12 +5,8 @@ const SITE = "https://loriccoandco.com";
 
 /*
   One graph: the site, the business, and its principal, linked by @id.
-  - Organization, not ProfessionalService (deprecated on schema.org) and never
-    LegalService: this is not a law firm, and the markup must not suggest one.
-  - The offer catalog is built from the same list as the visible Services rows,
-    and each description is that row's visible paragraph (Google's
-    structured-data policy: markup describes what readers can see). The apps
-    list lives on /apps only (AppsStructuredData), where the apps are shown.
+  - Organization, not ProfessionalService or LegalService: LoRicco & Co. is
+    not a law firm, and the markup must not suggest one.
 */
 export default function StructuredData() {
   const graph = {
@@ -31,7 +27,7 @@ export default function StructuredData() {
         legalName: "LoRicco & Co. LLC",
         url: SITE,
         description:
-          "LoRicco & Co. is the New Haven, Connecticut company of Richard T. LoRicco, an attorney and software engineer. He builds websites and apps, trains teams to use AI and builds it into their work, takes on legal research and technical consulting for law firms, and works with startups and small businesses on the business and the product.",
+          "LoRicco & Co. is the New Haven, Connecticut solo practice of Richard T. LoRicco, an attorney, MBA, and software engineer. He rebuilds websites, ships web and iPhone apps, trains teams on AI and builds AI workflows, takes on legal research and technical consulting for law firms, and works with startups and small businesses on strategy and product execution.",
         email: "admin@loriccoandco.com",
         address: {
           "@type": "PostalAddress",
@@ -39,8 +35,6 @@ export default function StructuredData() {
           addressRegion: "CT",
           addressCountry: "US",
         },
-        // Connecticut is named because it's the home market. The United States is
-        // listed because AI training and startup work aren't tied to the state.
         areaServed: [
           { "@type": "State", name: "Connecticut" },
           { "@type": "Country", name: "United States" },
@@ -71,7 +65,7 @@ export default function StructuredData() {
         "@type": "Person",
         "@id": `${SITE}/#richard`,
         name: "Richard T. LoRicco",
-        jobTitle: "Attorney and software engineer",
+        jobTitle: "Attorney, MBA, and software engineer",
         image: `${SITE}/portrait-bw.jpg`,
         url: "https://www.richardloricco.com",
         worksFor: { "@id": `${SITE}/#business` },
@@ -82,8 +76,9 @@ export default function StructuredData() {
         ],
         alumniOf: [
           { "@type": "CollegeOrUniversity", name: "University of Miami School of Law" },
-          { "@type": "CollegeOrUniversity", name: "University of Connecticut School of Business" },
           { "@type": "CollegeOrUniversity", name: "Quinnipiac University School of Law" },
+          { "@type": "CollegeOrUniversity", name: "University of Connecticut School of Business" },
+          { "@type": "CollegeOrUniversity", name: "Lehigh University" },
         ],
       },
     ],
@@ -97,7 +92,6 @@ export default function StructuredData() {
   );
 }
 
-/* The six live apps, rendered on /apps only. Prices come from the App Store. */
 export function AppsStructuredData() {
   const list = {
     "@context": "https://schema.org",

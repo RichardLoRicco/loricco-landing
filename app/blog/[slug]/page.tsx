@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import Footer from "../../components/Footer";
 import PageChrome from "../../components/PageChrome";
 import PostDisclaimer from "../../components/PostDisclaimer";
-import { formatDisplayDate, hasSubstantiveUpdate, readingTime, toIsoDate } from "../../lib/dates";
+import {
+  formatDisplayDate,
+  hasSubstantiveUpdate,
+  readingTime,
+  toIsoDate,
+} from "../../lib/dates";
 import {
   AUTHOR,
   BUSINESS_ID,
@@ -15,7 +20,12 @@ import {
   SITE_ORIGIN,
   absoluteUrl,
 } from "../../lib/site";
-import { getAllPosts, getPostBySlug, getSeriesPosts, type Post } from "@/content/posts";
+import {
+  getAllPosts,
+  getPostBySlug,
+  getSeriesPosts,
+  type Post,
+} from "@/content/posts";
 
 export const dynamicParams = false;
 
@@ -32,7 +42,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const path = `/blog/${post.slug}` as const;
   return {
-    // Suffix-free: the metaTitle is the whole search title, as on the law site.
     title: { absolute: post.metaTitle },
     description: post.metaDescription,
     authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
@@ -76,17 +85,27 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <>
       <PageChrome />
-      <main id="main-content" className="relative overflow-x-clip" style={{ paddingTop: "calc(var(--nav-h) + 3rem)" }}>
-        <article className="page-gutter pb-20">
-          <nav aria-label="Breadcrumb" className="meta">
+      <main id="main-content" className="relative overflow-x-clip">
+        <article className="page-gutter py-12 md:py-16">
+          <nav aria-label="Breadcrumb" className="text-sm text-[var(--text-muted)]">
             <ol className="flex flex-wrap items-center gap-x-2">
-              <li><Link href="/" className="link-accent" style={{ color: "var(--text-muted)" }}>Home</Link></li>
-              <li aria-hidden="true">&middot;</li>
-              <li><Link href="/blog" className="link-accent" style={{ color: "var(--text-muted)" }}>Blog</Link></li>
+              <li>
+                <Link href="/" className="hover:text-[var(--text-primary)]">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/blog" className="hover:text-[var(--text-primary)]">
+                  Blog
+                </Link>
+              </li>
               {post.series && (
                 <>
-                  <li aria-hidden="true">&middot;</li>
-                  <li aria-current="page" style={{ color: "var(--text-secondary)" }}>{post.series}</li>
+                  <li aria-hidden="true">/</li>
+                  <li aria-current="page" className="text-[var(--text-secondary)]">
+                    {post.series}
+                  </li>
                 </>
               )}
             </ol>
@@ -97,23 +116,33 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="body-serif pretty post-lede">{post.description}</p>
             <dl className="post-byline">
               <div>
-                <dt className="meta">By</dt>
+                <dt className="text-xs text-[var(--text-muted)]">By</dt>
                 <dd>
-                  <a href={AUTHOR.url} className="link-ink" rel="author">{AUTHOR.name}</a>
+                  <a href={AUTHOR.url} className="link-ink" rel="author">
+                    {AUTHOR.name}
+                  </a>
                 </dd>
               </div>
               <div>
-                <dt className="meta">Published</dt>
-                <dd><time dateTime={post.publishedAt}>{formatDisplayDate(post.publishedAt)}</time></dd>
+                <dt className="text-xs text-[var(--text-muted)]">Published</dt>
+                <dd>
+                  <time dateTime={post.publishedAt}>
+                    {formatDisplayDate(post.publishedAt)}
+                  </time>
+                </dd>
               </div>
               {hasSubstantiveUpdate(post) && (
                 <div>
-                  <dt className="meta">Updated</dt>
-                  <dd><time dateTime={post.updatedAt}>{formatDisplayDate(post.updatedAt)}</time></dd>
+                  <dt className="text-xs text-[var(--text-muted)]">Updated</dt>
+                  <dd>
+                    <time dateTime={post.updatedAt}>
+                      {formatDisplayDate(post.updatedAt)}
+                    </time>
+                  </dd>
                 </div>
               )}
               <div>
-                <dt className="meta">Length</dt>
+                <dt className="text-xs text-[var(--text-muted)]">Length</dt>
                 <dd>{readingTime(post.wordCount)}</dd>
               </div>
             </dl>
@@ -123,23 +152,36 @@ export default async function BlogPostPage({ params }: Props) {
             <aside className="post-aside">
               {post.videoUrl && (
                 <div className="post-aside-block">
-                  <p className="meta">Watch</p>
-                  <a href={post.videoUrl} className="link-ink mt-2 inline-block" target="_blank" rel="noopener noreferrer">
-                    The video version &rarr;
+                  <p className="text-xs font-medium text-[var(--text-muted)]">Watch</p>
+                  <a
+                    href={post.videoUrl}
+                    className="link-ink mt-2 inline-block text-sm font-medium"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Watch the video &rarr;
                   </a>
                 </div>
               )}
               {series.length > 1 && post.series && (
                 <div className="post-aside-block">
-                  <p className="meta">{post.series}</p>
+                  <p className="text-xs font-medium text-[var(--text-muted)]">
+                    {post.series}
+                  </p>
                   <ol className="post-series mt-3">
                     {series.map((p, i) => (
                       <li key={p.slug}>
-                        <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="num">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
                         {p.slug === post.slug ? (
-                          <span aria-current="page" style={{ color: "var(--text-primary)" }}>{p.title}</span>
+                          <span aria-current="page" className="text-[var(--text-primary)] font-medium">
+                            {p.title}
+                          </span>
                         ) : (
-                          <Link href={`/blog/${p.slug}`} className="link-ink">{p.title}</Link>
+                          <Link href={`/blog/${p.slug}`} className="link-ink">
+                            {p.title}
+                          </Link>
                         )}
                       </li>
                     ))}
@@ -147,26 +189,37 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               )}
               <div className="post-aside-block">
-                <p className="meta">Filed under</p>
-                <ul className="offerings" aria-label="Tags">
-                  {post.tags.map((tag, j) => (
-                    <li key={tag} style={{ "--i": j } as React.CSSProperties}>{tag}</li>
+                <p className="text-xs font-medium text-[var(--text-muted)]">
+                  Topics
+                </p>
+                <ul className="tag-list" aria-label="Tags">
+                  {post.tags.map((tag) => (
+                    <li key={tag} className="tag-item">
+                      {tag}
+                    </li>
                   ))}
                 </ul>
               </div>
             </aside>
 
             <div className="post-body">
-              <div className="blog-prose" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
+              <div
+                className="blog-prose"
+                dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
+              />
               <PostFAQs faqs={post.faqs} />
               <PostDisclaimer />
               <div className="post-contact">
-                <p className="meta">Get in touch</p>
-                <p className="body-serif pretty mt-3" style={{ fontSize: "1.1rem" }}>
-                  If you want help with the website, the AI setup, or the software,
-                  write to me. I read every note myself.
+                <p className="text-sm font-medium text-[var(--accent)]">
+                  Contact
                 </p>
-                <a href={`mailto:${EMAIL}`} className="btn btn-primary mt-6">{EMAIL}</a>
+                <p className="mt-2 text-base leading-relaxed text-[var(--text-secondary)] pretty">
+                  Need help with a website, an AI workflow, or custom software?
+                  Send a short note.
+                </p>
+                <a href={`mailto:${EMAIL}`} className="btn btn-primary mt-5">
+                  {EMAIL}
+                </a>
               </div>
             </div>
           </div>
@@ -174,16 +227,27 @@ export default async function BlogPostPage({ params }: Props) {
           <nav aria-label="More posts" className="post-pager">
             {older ? (
               <Link href={`/blog/${older.slug}`} className="post-pager-link">
-                <span className="meta">&larr; Older</span>
+                <span className="text-xs text-[var(--text-muted)]">
+                  &larr; Older
+                </span>
                 <span className="post-pager-title">{older.title}</span>
               </Link>
-            ) : <span />}
+            ) : (
+              <span />
+            )}
             {newer ? (
-              <Link href={`/blog/${newer.slug}`} className="post-pager-link text-right items-end">
-                <span className="meta">Newer &rarr;</span>
+              <Link
+                href={`/blog/${newer.slug}`}
+                className="post-pager-link items-end text-right"
+              >
+                <span className="text-xs text-[var(--text-muted)]">
+                  Newer &rarr;
+                </span>
                 <span className="post-pager-title">{newer.title}</span>
               </Link>
-            ) : <span />}
+            ) : (
+              <span />
+            )}
           </nav>
         </article>
       </main>
@@ -197,7 +261,7 @@ function PostFAQs({ faqs }: { faqs?: Post["faqs"] }) {
   if (!faqs?.length) return null;
   return (
     <section aria-labelledby="post-faqs" className="post-faqs">
-      <h2 id="post-faqs">Questions I get on this</h2>
+      <h2 id="post-faqs">Common questions</h2>
       <dl>
         {faqs.map((faq) => (
           <div key={faq.question}>
@@ -253,10 +317,13 @@ function PostStructuredData({ post }: { post: Post }) {
         dateModified: toIsoDate(post.updatedAt ?? post.publishedAt).toISOString(),
         wordCount: post.wordCount,
         keywords: post.tags.join(", "),
-        ...(post.series ? { isPartOf: { "@type": "CreativeWorkSeries", name: post.series } } : {}),
-        ...(post.videoUrl ? { video: { "@type": "VideoObject", url: post.videoUrl, name: post.title } } : {}),
+        ...(post.series
+          ? { isPartOf: { "@type": "CreativeWorkSeries", name: post.series } }
+          : {}),
+        ...(post.videoUrl
+          ? { video: { "@type": "VideoObject", url: post.videoUrl, name: post.title } }
+          : {}),
         inLanguage: "en-US",
-        // Both ids are defined by the site-wide graph in StructuredData.tsx (root layout).
         author: { "@id": PERSON_ID },
         publisher: { "@id": BUSINESS_ID },
         mainEntityOfPage: { "@id": `${url}#webpage` },
@@ -269,10 +336,17 @@ function PostStructuredData({ post }: { post: Post }) {
         name: post.metaTitle,
         description: post.metaDescription,
         breadcrumb: { "@id": `${url}#breadcrumb` },
-        mainEntity: faq ? [{ "@id": `${url}#article` }, { "@id": `${url}#faq` }] : { "@id": `${url}#article` },
+        mainEntity: faq
+          ? [{ "@id": `${url}#article` }, { "@id": `${url}#faq` }]
+          : { "@id": `${url}#article` },
       },
     ],
   };
 
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+    />
+  );
 }

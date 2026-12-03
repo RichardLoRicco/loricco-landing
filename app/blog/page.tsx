@@ -3,12 +3,19 @@ import Link from "next/link";
 import Footer from "../components/Footer";
 import PageChrome from "../components/PageChrome";
 import { formatShortDate, readingTime } from "../lib/dates";
-import { BUSINESS_ID, DEFAULT_OG_IMAGE, PERSON_ID, SITE_NAME, SITE_ORIGIN, absoluteUrl } from "../lib/site";
+import {
+  BUSINESS_ID,
+  DEFAULT_OG_IMAGE,
+  PERSON_ID,
+  SITE_NAME,
+  SITE_ORIGIN,
+  absoluteUrl,
+} from "../lib/site";
 import { getAllPosts } from "@/content/posts";
 
 const TITLE = `Blog | ${SITE_NAME}`;
 const DESCRIPTION =
-  "Working notes from Richard T. LoRicco on building websites, AI systems, and software for small firms and local businesses, and on running a one-person practice on agents.";
+  "Working notes from Richard T. LoRicco on building websites, AI systems, and software for law firms and local businesses.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,7 +33,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [DEFAULT_OG_IMAGE],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE.url] },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function BlogIndex() {
@@ -35,31 +47,34 @@ export default function BlogIndex() {
   return (
     <>
       <PageChrome />
-      <main id="main-content" className="relative overflow-x-clip" style={{ paddingTop: "calc(var(--nav-h) + 3rem)" }}>
-        <section aria-labelledby="blog-heading" className="page-gutter pb-20">
-          <div className="section-head">
-            <div>
-              <p className="section-num">Blog</p>
-              <h1 id="blog-heading" className="mt-3 balance" style={{ fontSize: "clamp(2.75rem, 7vw, 5.5rem)" }}>
-                Working <span className="serif-italic">notes</span>.
+      <main id="main-content" className="relative overflow-x-clip">
+        <section aria-labelledby="blog-heading" className="page-gutter py-16 md:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="eyebrow-label">Blog</p>
+              <h1 id="blog-heading" className="mt-3 balance">
+                Working notes
               </h1>
+              <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] pretty">
+                Notes on what I&apos;m building and how I run the practice:
+                websites, AI workflows, iPhone apps, and the rules that apply
+                to Connecticut attorneys.
+              </p>
             </div>
-            <a href="/blog/feed.xml" className="meta link-accent hidden sm:inline" style={{ color: "var(--text-muted)" }}>
-              RSS
+            <a
+              href="/blog/feed.xml"
+              className="link-ink text-sm text-[var(--text-muted)]"
+            >
+              RSS feed
             </a>
           </div>
 
-          <p className="body-serif pretty mt-10 max-w-2xl" style={{ fontSize: "1.15rem" }}>
-            What I&apos;m building and how I run the practice: the websites, the
-            AI systems, the apps, and the rules I work under as a Connecticut
-            attorney. Written for the firm or business owner deciding whether
-            any of it applies to them.
-          </p>
-
           {posts.length === 0 ? (
-            <p className="meta mt-14">Nothing published yet.</p>
+            <p className="mt-12 text-sm text-[var(--text-muted)]">
+              Nothing published yet.
+            </p>
           ) : (
-            <ol className="post-ledger mt-14" aria-label="Posts, newest first">
+            <ol className="post-ledger mt-12" aria-label="Posts, newest first">
               {posts.map((post) => (
                 <li key={post.slug}>
                   <article className="post-row">
@@ -67,24 +82,26 @@ export default function BlogIndex() {
                       <time className="meta" dateTime={post.publishedAt}>
                         {formatShortDate(post.publishedAt)}
                       </time>
-                      <span className="meta post-row-time">{readingTime(post.wordCount)}</span>
+                      <span className="meta">{readingTime(post.wordCount)}</span>
                     </div>
                     <div>
-                      {post.series && <p className="eyebrow mb-3">{post.series}</p>}
+                      {post.series && (
+                        <p className="eyebrow-label mb-2">{post.series}</p>
+                      )}
                       <h2 className="post-row-title">
                         <Link href={`/blog/${post.slug}`} className="post-row-link">
                           {post.title}
                         </Link>
                       </h2>
-                      <p className="body-serif pretty mt-3 max-w-2xl" style={{ fontSize: "1.05rem" }}>
+                      <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)] pretty">
                         {post.description}
                       </p>
                     </div>
                     <div className="post-row-tags">
-                      <p className="meta">Filed under</p>
-                      <ul className="offerings" aria-label="Tags">
-                        {post.tags.map((tag, j) => (
-                          <li key={tag} style={{ "--i": j } as React.CSSProperties}>
+                      <p className="text-xs text-[var(--text-muted)]">Topics</p>
+                      <ul className="tag-list" aria-label="Tags">
+                        {post.tags.map((tag) => (
+                          <li key={tag} className="tag-item">
                             {tag}
                           </li>
                         ))}
@@ -112,7 +129,9 @@ export default function BlogIndex() {
                 description: DESCRIPTION,
                 publisher: { "@id": BUSINESS_ID },
                 author: { "@id": PERSON_ID },
-                blogPost: posts.map((post) => ({ "@id": `${SITE_ORIGIN}/blog/${post.slug}#article` })),
+                blogPost: posts.map((post) => ({
+                  "@id": `${SITE_ORIGIN}/blog/${post.slug}#article`,
+                })),
               },
               {
                 "@type": "BreadcrumbList",

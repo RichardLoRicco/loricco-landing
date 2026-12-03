@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Dateline from "./components/Dateline";
+import PageChrome from "./components/PageChrome";
+import Footer from "./components/Footer";
 
 export const metadata = {
   title: "Page not found | LoRicco & Co.",
@@ -10,30 +11,22 @@ export const metadata = {
 export default function NotFound() {
   return (
     <>
-      <Dateline />
-      <header className="nav-shell is-scrolled">
-        <div className="nav-inner">
-          <Link href="/" className="nav-mark" aria-label="LoRicco & Co., home">
-            LoRicco <em>&amp;</em> Co.
-          </Link>
-        </div>
-      </header>
+      <PageChrome />
       <main
-        className="page-gutter flex min-h-[70vh] flex-col items-start justify-center"
-        style={{ paddingTop: "calc(var(--nav-h) + 4rem)", paddingBottom: "4rem" }}
+        id="main-content"
+        className="page-gutter flex min-h-[70vh] flex-col items-start justify-center py-20"
       >
-        <p className="section-num">404</p>
-        <h1 className="mt-4" style={{ fontSize: "clamp(3rem, 10vw, 6rem)" }}>
-          Page <span className="serif-italic">not found</span>.
-        </h1>
-        <p className="body-serif pretty mt-6 max-w-xl" style={{ fontSize: "1.15rem" }}>
-          This page doesn&apos;t exist. The link may be mistyped, or the page may
-          have moved.
+        <p className="eyebrow-label">404</p>
+        <h1 className="mt-3">Page not found</h1>
+        <p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--text-secondary)] pretty">
+          This page doesn&apos;t exist. The link may be mistyped, or the page
+          may have moved.
         </p>
-        <Link href="/" className="btn btn-primary mt-10">
-          &larr; Back to the homepage
+        <Link href="/" className="btn btn-primary mt-8">
+          &larr; Back to homepage
         </Link>
       </main>
+      <Footer />
     </>
   );
 }

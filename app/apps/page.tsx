@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import Dateline from "../components/Dateline";
-import Navbar from "../components/Navbar";
+import PageChrome from "../components/PageChrome";
 import Studio from "../components/Studio";
 import Footer from "../components/Footer";
 import { AppsStructuredData } from "../components/StructuredData";
 import { counts, spell } from "../lib/apps";
+import { DEFAULT_OG_IMAGE, SITE_NAME } from "../lib/site";
 
-const description = `I build iPhone and web apps, and for iPhone apps I handle App Store review and launch. ${
+const description = `iPhone and web apps built by Richard T. LoRicco at LoRicco & Co. ${
   spell(counts.live)[0].toUpperCase() + spell(counts.live).slice(1)
-} of my own apps are live on the App Store.`;
+} are live on the App Store.`;
 
-const title = "iPhone and Web App Development | LoRicco & Co.";
-const ogImage = {
-  url: "/og.jpg",
-  width: 1200,
-  height: 630,
-  alt: "LoRicco & Co.: I'm an attorney who builds software for law firms and small businesses, with a portrait of Richard T. LoRicco.",
-};
+const title = `iPhone and Web App Development | ${SITE_NAME}`;
 
 export const metadata: Metadata = {
   title,
@@ -27,25 +21,23 @@ export const metadata: Metadata = {
     description,
     url: "/apps",
     type: "website",
-    siteName: "LoRicco & Co.",
+    siteName: SITE_NAME,
     locale: "en_US",
-    images: [ogImage],
+    images: [DEFAULT_OG_IMAGE],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function AppsPage() {
   return (
     <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] rounded bg-[var(--ink)] px-3 py-2 text-[var(--paper)]"
-      >
-        Skip to main content
-      </a>
       <AppsStructuredData />
-      <Dateline />
-      <Navbar />
+      <PageChrome />
       <main id="main-content" className="relative overflow-x-clip">
         <Studio />
       </main>

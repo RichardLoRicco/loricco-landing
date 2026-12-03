@@ -12,7 +12,7 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 const getTheme = (): Theme =>
-  document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 const getServerTheme = (): Theme | null => null;
 
 /** The current theme, or null during server render and hydration. */
@@ -20,15 +20,8 @@ export function useTheme() {
   return useSyncExternalStore(subscribe, getTheme, getServerTheme);
 }
 
-const CHROME = { dark: "#121110", light: "#efeae0" } as const;
+const CHROME = { dark: "#141311", light: "#f5f1e8" } as const;
 
-/*
-  Mounted once in the root layout, so every page (the 404 too): the browser
-  chrome (theme-color metas) follows the chosen theme, not only the OS setting.
-  Runs after hydration so the server-rendered head still matches, and watches
-  <head> because Next rewrites the metadata on client-side navigation. It only
-  writes a meta whose value is wrong, so its own writes can't retrigger it.
-*/
 export function ThemeColorSync() {
   const theme = useTheme();
   useEffect(() => {
@@ -52,8 +45,8 @@ export default function ThemeToggle() {
   if (!theme) {
     return (
       <span aria-hidden="true" className="theme-toggle" style={{ visibility: "hidden" }}>
-        <svg width="12" height="12" viewBox="0 0 24 24" />
-        <span>Paper</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" />
+        <span>Dark</span>
       </span>
     );
   }
@@ -71,21 +64,21 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${isDark ? "paper" : "ink"} mode`}
-      title={isDark ? "Paper mode" : "Ink mode"}
+      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      title={isDark ? "Light mode" : "Dark mode"}
       className="theme-toggle"
     >
       {isDark ? (
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
         </svg>
       ) : (
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
         </svg>
       )}
-      <span>{isDark ? "Paper" : "Ink"}</span>
+      <span>{isDark ? "Light" : "Dark"}</span>
     </button>
   );
 }

@@ -5,20 +5,10 @@ import { ThemeColorSync } from "./components/ThemeToggle";
 import StructuredData from "./components/StructuredData";
 import "./globals.css";
 
-/*
-  Same four faces as richardloricco.com, trimmed for speed (Lighthouse mobile,
-  2026-10-07, vs main at 91):
-  - Fraunces keeps opsz, because the display headlines are drawn at opsz 144;
-    without it they set wide and heavy. SOFT is dropped: +118KB for a barely
-    visible softening, and perf 83 -> 88. The SOFT values in globals.css are
-    then ignored, harmlessly.
-  - Source Serif ships upright only. Every italic on the page is Fraunces
-    (see `em` and .serif-italic in globals.css).
-*/
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  style: ["normal"],
   axes: ["opsz"],
   display: "swap",
 });
@@ -26,7 +16,7 @@ const fraunces = Fraunces({
 const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -34,7 +24,7 @@ const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  style: ["normal"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -47,7 +37,7 @@ const geistMono = Geist_Mono({
 
 const TITLE = "Websites, Apps, and AI in New Haven, CT | LoRicco & Co.";
 const DESCRIPTION =
-  "I'm a Connecticut attorney and software engineer in New Haven. I build websites, apps, and AI tools for law firms and small businesses.";
+  "Solo practice of Richard T. LoRicco, a Connecticut attorney, MBA, and software engineer in New Haven building websites, apps, and AI systems for law firms and small businesses.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://loriccoandco.com"),
@@ -65,7 +55,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "LoRicco & Co.: I'm an attorney who builds software for law firms and small businesses, with a portrait of Richard T. LoRicco.",
+        alt: "LoRicco & Co.: Websites, apps, and AI for law firms and small businesses, by Richard T. LoRicco.",
       },
     ],
   },
@@ -80,11 +70,10 @@ export const metadata: Metadata = {
   },
 };
 
-/* Mobile browser chrome matches the ink and paper grounds. */
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#121110" },
-    { media: "(prefers-color-scheme: light)", color: "#efeae0" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f1e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#141311" },
   ],
 };
 
@@ -94,7 +83,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // Font variables sit on <html> so the :root tokens that reference them resolve.
     <html
       lang="en"
       data-scroll-behavior="smooth"
