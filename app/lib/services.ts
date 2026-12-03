@@ -77,7 +77,7 @@ export const services: Service[] = [
     title: "Business and startup work",
     short: "business or startup work",
     summary:
-      "Financial projections, pitch decks, go-to-market plans, product management, and early engineering for founders and small businesses launching something new. Through LoRicco & Co., this is business and technical work, not legal advice.",
+      "Early-stage execution for founders and small businesses launching something new: scoping and building v1 web, iPhone, or AI products, acting as product manager, setting up AI-assisted engineering workflows, and building financial models, pitch decks, and go-to-market plans. Through LoRicco & Co., this is business and technical work, not legal advice.",
     referral: {
       before:
         "If you also need a Connecticut attorney for business or contract matters, I can handle that through ",
@@ -87,7 +87,7 @@ export const services: Service[] = [
         " in New Haven, where I practice, under its own engagement. When a different firm is a better fit, I can refer you to another lawyer.",
     },
     description:
-      "Financial projections, pitch decks, go-to-market plans, product management, and early engineering for founders and small businesses launching something new. Through LoRicco & Co., this is business and technical work, not legal advice.",
+      "Early-stage execution for founders and small businesses launching something new: scoping and building v1 web, iPhone, or AI products, acting as product manager, setting up AI-assisted engineering workflows, and building financial models, pitch decks, and go-to-market plans. Through LoRicco & Co., this is business and technical work, not legal advice.",
   },
 ];
 
@@ -100,7 +100,7 @@ export const engagementSteps = [
   {
     step: "02",
     title: "Written review",
-    body: "You get a written assessment before any build starts: a website findings report, a technical memo, or a fixed-price scope.",
+    body: "You get a written assessment before any build starts: a website findings report, a product or MVP scope, or a technical memo.",
   },
   {
     step: "03",

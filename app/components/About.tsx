@@ -9,7 +9,7 @@ const credentials = [
   {
     label: "Engineering",
     detail:
-      "Launch School software engineering curriculum · TypeScript, React, Next.js, Swift, Node.js, PostgreSQL, and modern LLM tooling",
+      "Launch School software engineering curriculum · TypeScript, React, Next.js, Swift, Node.js, PostgreSQL, AWS, and LLM tooling · Past work at Mastra, Nimbus (open source), and Mozilla Firefox",
   },
   {
     label: "Confidentiality",
@@ -38,20 +38,29 @@ export default function About() {
           <Reveal>
             <div className="body-serif flex flex-col gap-5 pretty">
               <p>
-                Most small-business websites break down in more than one place:
-                unclear positioning, lost URLs during a redesign, stale content,
-                weak local search, and no repeatable way to keep pages current.
-                Working across law, business, and software engineering lets me
-                handle the technical build, the content, and the
-                attorney-advertising rules for law firms together instead of
-                handing pieces off to separate vendors.
+                AI has made writing code, drafting copy, and building financial
+                models much faster. The harder part now is judgment across
+                domains: deciding what is worth building, spotting where an
+                output is subtly wrong, and connecting product, business, and
+                technical decisions without losing context across separate
+                vendors.
+              </p>
+              <p>
+                Working across law, finance, business, and software engineering
+                lets me operate across that whole surface. For a law firm or
+                local business, that means one person handling the technical
+                build, the content, and the attorney-advertising rules for law
+                firms. For an early-stage startup, it means one person who can
+                scope a v1 product, ship the code, and model the business
+                without handoffs between product, finance, and engineering.
               </p>
               <p>
                 I am admitted to practice law in Connecticut and also practice at
                 The LoRicco Law Firm in New Haven, a separate business. On the
                 engineering side, I build full-stack web applications, native
-                iPhone apps, and production AI workflows, and I have contributed
-                to open-source AI infrastructure and browser tooling.
+                iPhone apps, and production AI workflows, with past work
+                spanning AI infrastructure at Mastra, the open-source Nimbus NLP
+                deployment framework, and Mozilla Firefox WebExtensions.
               </p>
             </div>
           </Reveal>

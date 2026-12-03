@@ -140,7 +140,9 @@ export default function Work() {
               <div>
                 <h3>Shipped iPhone apps</h3>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Six live on the App Store, built and maintained in-house.
+                  Six live on the App Store, built and maintained in-house. I
+                  also build custom web apps, iPhone MVPs, and AI tools for
+                  founders.
                 </p>
               </div>
               <Link href="/apps" className="link-accent text-sm font-medium">

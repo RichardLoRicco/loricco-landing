@@ -16,14 +16,15 @@ export default function Hero() {
             </p>
 
             <h1 className="mt-4 max-w-[18ch] balance animate-enter enter-delay-1">
-              Websites, apps, and AI for law firms and small businesses
+              Websites, apps, and AI for law firms, businesses, and startups
             </h1>
 
             <p className="mt-6 max-w-[38rem] text-lg leading-relaxed text-[var(--text-secondary)] pretty">
               LoRicco &amp; Co. is my company. As a Connecticut attorney,
-              MBA, and software engineer, I rebuild outdated websites, ship web
-              and iPhone apps, help teams put AI to work, and take on technical
-              and legal consulting for law firms.
+              MBA, and software engineer, I rebuild websites, build web and
+              iPhone apps, help teams put AI to work, work with startups from
+              MVP to launch, and take on technical and legal consulting for law
+              firms.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 animate-enter enter-delay-2">

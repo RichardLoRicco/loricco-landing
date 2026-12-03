@@ -10,7 +10,7 @@ export const DEFAULT_OG_IMAGE = {
   url: "/og.jpg",
   width: 1200,
   height: 630,
-  alt: "LoRicco & Co.: Websites, apps, and AI for law firms and small businesses, by Richard T. LoRicco.",
+  alt: "LoRicco & Co.: Websites, apps, and AI for law firms, businesses, and startups, by Richard T. LoRicco.",
 } as const;
 
 export function absoluteUrl(path: `/${string}` = "/") {
