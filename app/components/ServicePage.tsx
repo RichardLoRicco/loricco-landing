@@ -5,7 +5,7 @@ import PageChrome from "./PageChrome";
 import Footer from "./Footer";
 import Reveal from "./Reveal";
 import SiteFrame from "./SiteFrame";
-import { liveApps, apps } from "../lib/apps";
+import { liveApps, apps, counts, spell } from "../lib/apps";
 import { projects } from "../lib/projects";
 import { engagementSteps, services, type Service } from "../lib/services";
 import {
@@ -15,6 +15,11 @@ import {
   SITE_NAME,
   absoluteUrl,
 } from "../lib/site";
+
+const spellCap = (n: number) => {
+  const w = spell(n);
+  return w.charAt(0).toUpperCase() + w.slice(1);
+};
 
 export function buildServiceMetadata(service: Service): Metadata {
   return {
@@ -203,7 +208,7 @@ function StartupsProof() {
               <div>
                 <h3>Shipped iPhone apps</h3>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Six native apps live on the App Store, built and maintained
+                  {spellCap(counts.live)} native apps live on the App Store, built and maintained
                   in-house end-to-end from SwiftUI architecture and
                   subscriptions through App Store review.
                 </p>
@@ -213,7 +218,7 @@ function StartupsProof() {
               </Link>
             </div>
 
-            <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {liveApps.map((app) => (
                 <li key={app.slug}>
                   <a

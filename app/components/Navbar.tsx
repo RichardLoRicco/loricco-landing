@@ -29,6 +29,10 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const servicesBtnRef = useRef<HTMLButtonElement>(null);
+  // True while the menu is open only because a mouse is hovering it, so the
+  // first click on "Services" keeps it open instead of closing it.
+  const openedByHover = useRef(false);
   const active = useActiveSection();
 
   useEffect(() => {
@@ -51,7 +55,10 @@ export default function Navbar() {
     if (!menuOpen && !servicesOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (servicesOpen) setServicesOpen(false);
+      if (servicesOpen) {
+        setServicesOpen(false);
+        servicesBtnRef.current?.focus();
+      }
       if (menuOpen) {
         setMenuOpen(false);
         toggleRef.current?.focus();
@@ -91,16 +98,37 @@ export default function Navbar() {
             <div
               ref={dropdownRef}
               className="relative"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse" || servicesOpen) return;
+                openedByHover.current = true;
+                setServicesOpen(true);
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType !== "mouse") return;
+                openedByHover.current = false;
+                setServicesOpen(false);
+              }}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  openedByHover.current = false;
+                  setServicesOpen(false);
+                }
+              }}
             >
               <button
+                ref={servicesBtnRef}
                 type="button"
                 aria-expanded={servicesOpen}
-                aria-haspopup="true"
                 aria-controls="services-menu"
-                aria-current={servicesActive ? "page" : undefined}
-                onClick={() => setServicesOpen((v) => !v)}
+                data-active={servicesActive ? "true" : undefined}
+                onClick={() => {
+                  if (openedByHover.current) {
+                    openedByHover.current = false;
+                    setServicesOpen(true);
+                    return;
+                  }
+                  setServicesOpen((v) => !v);
+                }}
                 className="nav-link gap-1.5"
               >
                 <span>Services</span>
@@ -122,11 +150,11 @@ export default function Navbar() {
                 </svg>
               </button>
 
-              {servicesOpen && (
-                <div
-                  id="services-menu"
-                  className="nav-dropdown-wrap"
-                >
+              <div
+                id="services-menu"
+                className="nav-dropdown-wrap"
+                hidden={!servicesOpen}
+              >
                   <div className="nav-dropdown">
                     <ul className="flex flex-col gap-1">
                       {services.map((service) => {
@@ -160,8 +188,7 @@ export default function Navbar() {
                       </Link>
                     </div>
                   </div>
-                </div>
-              )}
+              </div>
             </div>
 
             {links.map(({ href, id, label }) => (

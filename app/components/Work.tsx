@@ -2,8 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import SiteFrame from "./SiteFrame";
-import { apps, liveApps } from "../lib/apps";
+import { apps, liveApps, counts, spell } from "../lib/apps";
 import { projects } from "../lib/projects";
+
+const spellCap = (n: number) => {
+  const w = spell(n);
+  return w.charAt(0).toUpperCase() + w.slice(1);
+};
 
 export default function Work() {
   return (
@@ -118,7 +123,7 @@ export default function Work() {
               <div>
                 <h3>Shipped iPhone apps</h3>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Six live on the App Store, designed, built, and maintained
+                  {spellCap(counts.live)} live on the App Store, designed, built, and maintained
                   end-to-end in-house, from architecture and subscriptions
                   through App Store review.
                 </p>
@@ -128,7 +133,7 @@ export default function Work() {
               </Link>
             </div>
 
-            <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {liveApps.map((app) => (
                 <li key={app.slug}>
                   <a
