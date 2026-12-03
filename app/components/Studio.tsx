@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "./Reveal";
 import {
   apps,
@@ -389,13 +390,17 @@ export default function Studio() {
                 App Review,
               </>
             )}{" "}
-            and {spell(counts.development)} more are in development. Need an
-            app built or extended?{" "}
+            and {spell(counts.development)} more are in development. Need a web
+            or iPhone app built?{" "}
+            <Link href="/services/startups" className="link-accent font-medium">
+              Explore startup and product services
+            </Link>{" "}
+            or{" "}
             <a
               href={`mailto:${EMAIL}?subject=Web%20and%20mobile%20apps`}
               className="link-ink font-medium"
             >
-              Send a note
+              send a note
             </a>
             .
           </p>

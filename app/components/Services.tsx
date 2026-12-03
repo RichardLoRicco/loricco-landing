@@ -17,9 +17,16 @@ export default function Services() {
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {services.map((service, i) => (
             <Reveal key={service.slug} delay={i * 50}>
-              <article className="card-surface flex h-full flex-col p-6 md:p-7">
+              <article className="card-surface card-surface-interactive flex h-full flex-col p-6 md:p-7">
                 <p className="eyebrow-label">{service.audience}</p>
-                <h3 className="mt-2">{service.title}</h3>
+                <h3 className="mt-2">
+                  <Link
+                    href={service.href}
+                    className="transition-colors hover:text-[var(--accent)]"
+                  >
+                    {service.title}
+                  </Link>
+                </h3>
                 <p className="mt-3 flex-1 text-[15px] leading-relaxed text-[var(--text-secondary)] pretty">
                   {service.summary}
                 </p>

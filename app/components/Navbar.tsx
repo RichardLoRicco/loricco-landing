@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SECTIONS, useActiveSection } from "./ActiveSection";
 import ThemeToggle from "./ThemeToggle";
+import { services } from "../lib/services";
 
-function navLinks(onHome: boolean) {
-  const sections = SECTIONS.filter((s) => s.nav).map((s) => ({
+function topLinks(onHome: boolean) {
+  const sections = SECTIONS.filter((s) => s.nav && s.id !== "services").map((s) => ({
     href: onHome ? `#${s.id}` : `/#${s.id}`,
     id: s.id as string,
     label: s.label as string,
@@ -20,11 +21,14 @@ export default function Navbar() {
   const onHome = pathname === "/";
   const onServices = pathname.startsWith("/services/");
   const onBlog = pathname === "/blog" || pathname.startsWith("/blog/");
-  const links = navLinks(onHome);
+  const links = topLinks(onHome);
   const contactHref = onHome ? "#contact" : "/#contact";
+
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const active = useActiveSection();
 
   useEffect(() => {
@@ -35,21 +39,40 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const onResize = () => window.innerWidth >= 840 && setMenuOpen(false);
+    const onResize = () => {
+      if (window.innerWidth >= 840) setMenuOpen(false);
+      else setServicesOpen(false);
+    };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !servicesOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setMenuOpen(false);
-      toggleRef.current?.focus();
+      if (servicesOpen) setServicesOpen(false);
+      if (menuOpen) {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
+  }, [menuOpen, servicesOpen]);
+
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [servicesOpen]);
+
+  const servicesActive = active === "services" || onServices;
 
   return (
     <>
@@ -64,15 +87,88 @@ export default function Navbar() {
           </Link>
 
           <div className="nav-links">
+            {/* Services dropdown */}
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={() => setServicesOpen(true)}
+              onMouseLeave={() => setServicesOpen(false)}
+            >
+              <button
+                type="button"
+                aria-expanded={servicesOpen}
+                aria-haspopup="true"
+                aria-controls="services-menu"
+                aria-current={servicesActive ? "page" : undefined}
+                onClick={() => setServicesOpen((v) => !v)}
+                className="nav-link gap-1.5"
+              >
+                <span>Services</span>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className={`transition-transform duration-150 ${
+                    servicesOpen ? "rotate-180" : ""
+                  }`}
+                >
+                  <path d="M3 4.5L6 7.5L9 4.5" />
+                </svg>
+              </button>
+
+              {servicesOpen && (
+                <div
+                  id="services-menu"
+                  className="nav-dropdown-wrap"
+                >
+                  <div className="nav-dropdown">
+                    <ul className="flex flex-col gap-1">
+                      {services.map((service) => {
+                        const isCurrent = pathname === service.href;
+                        return (
+                          <li key={service.slug}>
+                            <Link
+                              href={service.href}
+                              aria-current={isCurrent ? "page" : undefined}
+                              onClick={() => setServicesOpen(false)}
+                              className="nav-dropdown-item"
+                            >
+                              <span className="block text-xs text-[var(--accent)]">
+                                {service.audience}
+                              </span>
+                              <span className="mt-0.5 block text-sm font-medium text-[var(--text-primary)]">
+                                {service.title}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <div className="mt-2 border-t border-[var(--border)] pt-2">
+                      <Link
+                        href={onHome ? "#services" : "/#services"}
+                        onClick={() => setServicesOpen(false)}
+                        className="nav-dropdown-footer"
+                      >
+                        All services overview &rarr;
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
             {links.map(({ href, id, label }) => (
               <Link
                 key={href}
                 href={href}
-                aria-current={
-                  active === id || pathname === href || (id === "services" && onServices)
-                    ? "page"
-                    : undefined
-                }
+                aria-current={active === id || pathname === href ? "page" : undefined}
                 className="nav-link"
               >
                 {label}
@@ -122,15 +218,26 @@ export default function Navbar() {
         style={{ zIndex: 99 }}
       >
         <div className="nav-drawer-inner">
+          <p className="px-3 pt-1 text-xs font-medium text-[var(--text-muted)]">
+            Services
+          </p>
+          {services.map((service) => (
+            <Link
+              key={service.slug}
+              href={service.href}
+              aria-current={pathname === service.href ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+              className="nav-link pl-5"
+            >
+              {service.navLabel}
+            </Link>
+          ))}
+          <div className="my-1 border-t border-[var(--border)]" />
           {links.map(({ href, id, label }) => (
             <Link
               key={href}
               href={href}
-              aria-current={
-                active === id || pathname === href || (id === "services" && onServices)
-                  ? "page"
-                  : undefined
-              }
+              aria-current={active === id || pathname === href ? "page" : undefined}
               onClick={() => setMenuOpen(false)}
               className="nav-link"
             >

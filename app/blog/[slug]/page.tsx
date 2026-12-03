@@ -20,12 +20,8 @@ import {
   SITE_ORIGIN,
   absoluteUrl,
 } from "../../lib/site";
-import {
-  getAllPosts,
-  getPostBySlug,
-  getSeriesPosts,
-  type Post,
-} from "@/content/posts";
+import { getAllPosts, getPostBySlug, getSeriesPosts, type Post } from "@/content/posts";
+import { services } from "../../lib/services";
 
 export const dynamicParams = false;
 
@@ -214,9 +210,20 @@ export default async function BlogPostPage({ params }: Props) {
                   Contact
                 </p>
                 <p className="mt-2 text-base leading-relaxed text-[var(--text-secondary)] pretty">
-                  Need help with a website, an AI workflow, or custom software?
-                  Send a short note.
+                  Need help with a website, an AI workflow, custom software, or
+                  law-firm consulting? Explore the service pages or send a note.
                 </p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                  {services.map((service) => (
+                    <Link
+                      key={service.slug}
+                      href={service.href}
+                      className="link-accent"
+                    >
+                      {service.navLabel} &rarr;
+                    </Link>
+                  ))}
+                </div>
                 <a href={`mailto:${EMAIL}`} className="btn btn-primary mt-5">
                   {EMAIL}
                 </a>

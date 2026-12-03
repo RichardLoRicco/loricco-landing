@@ -381,6 +381,51 @@ a { color: inherit; text-decoration: none; }
   font-weight: 500;
 }
 
+.nav-dropdown-wrap {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 8px;
+  z-index: 110;
+}
+
+.nav-dropdown {
+  width: 300px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.nav-dropdown-item {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item[aria-current="page"] {
+  background-color: var(--surface-subtle);
+}
+
+.nav-dropdown-footer {
+  display: block;
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-fast) var(--ease),
+              background-color var(--dur-fast) var(--ease);
+}
+
+.nav-dropdown-footer:hover {
+  color: var(--accent);
+  background-color: var(--surface-subtle);
+}
+
 /* Theme toggle */
 .theme-toggle {
   display: inline-flex;
