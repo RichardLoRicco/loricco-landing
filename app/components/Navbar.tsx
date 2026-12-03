@@ -18,6 +18,7 @@ function navLinks(onHome: boolean) {
 export default function Navbar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
+  const onServices = pathname.startsWith("/services/");
   const onBlog = pathname === "/blog" || pathname.startsWith("/blog/");
   const links = navLinks(onHome);
   const contactHref = onHome ? "#contact" : "/#contact";
@@ -67,7 +68,11 @@ export default function Navbar() {
               <Link
                 key={href}
                 href={href}
-                aria-current={active === id || pathname === href ? "page" : undefined}
+                aria-current={
+                  active === id || pathname === href || (id === "services" && onServices)
+                    ? "page"
+                    : undefined
+                }
                 className="nav-link"
               >
                 {label}
@@ -121,7 +126,11 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
-              aria-current={active === id || pathname === href ? "page" : undefined}
+              aria-current={
+                active === id || pathname === href || (id === "services" && onServices)
+                  ? "page"
+                  : undefined
+              }
               onClick={() => setMenuOpen(false)}
               className="nav-link"
             >

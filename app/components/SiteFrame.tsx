@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import type { Project } from "./Work";
+import type { Project } from "../lib/projects";
 
 export default function SiteFrame({ project }: { project: Project }) {
   const [scrolling, setScrolling] = useState(false);

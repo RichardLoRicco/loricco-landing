@@ -55,6 +55,7 @@ export default function StructuredData() {
             itemOffered: {
               "@type": "Service",
               name: service.title,
+              url: `${SITE}${service.href}`,
               description: service.description,
               provider: { "@id": `${SITE}/#business` },
             },

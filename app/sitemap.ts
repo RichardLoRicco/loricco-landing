@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, newestPostDate } from "@/content/posts";
 import { toIsoDate } from "./lib/dates";
+import { services } from "./lib/services";
 import { absoluteUrl } from "./lib/site";
 
 // Static pages keep a stable "last meaningfully revised" date rather than the
 // build time, so a blog deploy does not restamp them. Bump a date by hand when
 // that page's copy actually changes.
-const HOME_REVISED = new Date("2026-10-19T00:00:00Z");
+const HOME_REVISED = new Date("2026-12-02T00:00:00Z");
+const SERVICES_REVISED = new Date("2026-12-02T00:00:00Z");
 const APPS_REVISED = new Date("2026-10-19T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -20,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...services.map((service) => ({
+      url: absoluteUrl(service.href),
+      lastModified: SERVICES_REVISED,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     {
       url: absoluteUrl("/apps"),
       lastModified: APPS_REVISED,

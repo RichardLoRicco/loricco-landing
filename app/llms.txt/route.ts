@@ -42,7 +42,7 @@ Base: New Haven, CT
 
 ## Services
 
-${services.map((service) => entry(service.title, "/#services", service.description)).join("\n")}
+${services.map((service) => entry(service.title, service.href, service.description)).join("\n")}
 
 ## Work
 
