@@ -20,11 +20,11 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 max-w-[38rem] text-lg leading-relaxed text-[var(--text-secondary)] pretty">
-              I am the CEO and founder of LoRicco &amp; Co. AI made writing
-              code, copy, and models fast; the harder part now is cross-domain
-              judgment without vendor handoffs. I build websites and AI systems
-              for law firms and local businesses, v1 software and strategy for
-              startups, and technical and legal consulting for counsel.
+              I&rsquo;m the founder of LoRicco &amp; Co. I build websites and
+              AI systems for law firms and local businesses, v1 software and
+              strategy for startups, and technical and legal consulting for law
+              firms. You get one person who knows the code, the business and the
+              rules, so nothing gets lost between vendors.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 animate-enter enter-delay-2">
