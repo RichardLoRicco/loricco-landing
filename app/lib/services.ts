@@ -79,11 +79,11 @@ export const services: Service[] = [
       "Financial projections, pitch decks, go-to-market plans, product management, and early engineering for founders and small businesses launching something new. Through LoRicco & Co., this is business and technical work, not legal advice.",
     referral: {
       before:
-        "If you also need a Connecticut attorney for business or contract matters, I can handle that separately through ",
+        "If you also need a Connecticut attorney for business or contract matters, I can handle that through ",
       linkText: "The LoRicco Law Firm",
       href: "https://loriccolaw.com/",
       after:
-        " in New Haven (where I'm an attorney, a separate business) under its own engagement, or refer you to another lawyer when a different firm is a better fit.",
+        " in New Haven, where I practice, under its own engagement. When a different firm is a better fit, I can refer you to another lawyer.",
     },
     description:
       "Financial projections, pitch decks, go-to-market plans, product management, and early engineering for founders and small businesses launching something new. Through LoRicco & Co., this is business and technical work, not legal advice.",
