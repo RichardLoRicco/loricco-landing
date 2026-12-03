@@ -71,6 +71,22 @@ export default function Services() {
                   <h3>{service.title}</h3>
                   <p className="mt-3 flex-1 text-[15px] leading-relaxed text-[var(--text-secondary)] pretty">
                     {service.summary}
+                    {service.referral && (
+                      <>
+                        {" "}
+                        {service.referral.before}
+                        <a
+                          href={service.referral.href}
+                          className="link-ink"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {service.referral.linkText}
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                        {service.referral.after}
+                      </>
+                    )}
                   </p>
                   <div className="mt-4 text-sm font-medium">
                     <a

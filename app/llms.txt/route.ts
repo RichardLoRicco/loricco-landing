@@ -35,7 +35,7 @@ export function GET() {
 
   const body = `# LoRicco & Co.
 
-> LoRicco & Co. is the New Haven, Connecticut solo practice of Richard T. LoRicco, an attorney, MBA, and software engineer. He rebuilds websites, ships web and iPhone apps, trains teams on AI and builds AI workflows, takes on legal research and technical consulting for law firms, and works with startups and small businesses on strategy and product execution.
+> LoRicco & Co. is the New Haven, Connecticut company of Richard T. LoRicco, an attorney, MBA, and software engineer. He rebuilds websites, ships web and iPhone apps, trains teams on AI and builds AI workflows, takes on legal research and technical consulting for law firms, and works with startups and small businesses on strategy and product execution.
 
 Email: ${EMAIL}
 Base: New Haven, CT

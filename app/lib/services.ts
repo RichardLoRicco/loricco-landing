@@ -2,10 +2,12 @@
   The four service lines: one source for the visible Services section,
   StructuredData JSON-LD offer catalog, and /llms.txt.
 
-  Compliance boundaries (CT Rule 7.2 / PB § 2-28A):
+  Compliance boundaries (CT Rule 7.1 / 7.2 / PB § 2-28A):
   - LoRicco & Co. is a consulting and software business, not a law firm.
-  - Legal research and contract drafting are offered to law firms only.
-  - Business and startup work explicitly states it is not legal advice.
+  - Through LoRicco & Co., legal research and contract drafting are offered to law firms only.
+  - Business and startup work explicitly states it is not legal advice; separate legal
+    representation for Connecticut business/contract matters routes through The LoRicco Law Firm
+    (kept out of JSON-LD Offer descriptions via `referral`).
 */
 
 export type Service = {
@@ -14,8 +16,10 @@ export type Service = {
   title: string;
   /** Short label for mailto links and subject lines. */
   short: string;
-  /** Concise summary rendered visibly and used for structured data. */
+  /** Concise summary rendered visibly. */
   summary: string;
+  /** Optional closing sentence with a link (rendered visibly, omitted from LoRicco & Co. JSON-LD Offers). */
+  referral?: { before: string; linkText: string; href: string; after: string };
   /** Optional scannable deliverables for the core lines. */
   highlights?: string[];
   /** Full plain-text description for JSON-LD and /llms.txt. */
@@ -62,9 +66,9 @@ export const services: Service[] = [
     title: "Legal and technical work for law firms",
     short: "law-firm work",
     summary:
-      "Law firms can bring me in for legal research, research memos, and contract drafting. When a case turns on digital evidence, I review discovery, interpret carrier and platform records, and explain in writing what the records show. I work for the hiring attorney with work-product protection in mind and don't appear in court or testify. I'm admitted in Connecticut, and I take this work only from law firms.",
+      "Law firms can bring me in for legal research, research memos, and contract drafting. When a case turns on digital evidence, I review discovery, interpret carrier and platform records, and explain in writing what the records show. I work for the hiring attorney with work-product protection in mind and don't appear in court or testify. I'm admitted in Connecticut, and through LoRicco & Co. I take this work only from law firms.",
     description:
-      "Law firms can bring me in for legal research, research memos, and contract drafting. When a case turns on digital evidence, I review discovery, interpret carrier and platform records, and explain in writing what the records show. I work for the hiring attorney with work-product protection in mind and don't appear in court or testify. I'm admitted in Connecticut, and I take this work only from law firms.",
+      "Law firms can bring me in for legal research, research memos, and contract drafting. When a case turns on digital evidence, I review discovery, interpret carrier and platform records, and explain in writing what the records show. I work for the hiring attorney with work-product protection in mind and don't appear in court or testify. I'm admitted in Connecticut, and through LoRicco & Co. I take this work only from law firms.",
   },
   {
     id: "business-and-startup-work",
@@ -72,9 +76,17 @@ export const services: Service[] = [
     title: "Business and startup work",
     short: "business or startup work",
     summary:
-      "Financial projections, pitch decks, go-to-market plans, product management, and early engineering for founders and small businesses launching something new. This is business and technical work, not legal advice.",
+      "Financial projections, pitch decks, go-to-market plans, product management, and early engineering for founders and small businesses launching something new. Through LoRicco & Co., this is business and technical work, not legal advice.",
+    referral: {
+      before:
+        "If you also need a Connecticut attorney for business or contract matters, I can handle that separately through ",
+      linkText: "The LoRicco Law Firm",
+      href: "https://loriccolaw.com/",
+      after:
+        " in New Haven (where I'm an attorney, a separate business) under its own engagement, or refer you to another lawyer when a different firm is a better fit.",
+    },
     description:
-      "Financial projections, pitch decks, go-to-market plans, product management, and early engineering for founders and small businesses launching something new. This is business and technical work, not legal advice.",
+      "Financial projections, pitch decks, go-to-market plans, product management, and early engineering for founders and small businesses launching something new. Through LoRicco & Co., this is business and technical work, not legal advice.",
   },
 ];
 

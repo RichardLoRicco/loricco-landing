@@ -20,7 +20,7 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 max-w-[38rem] text-lg leading-relaxed text-[var(--text-secondary)] pretty">
-              LoRicco &amp; Co. is my solo practice. As a Connecticut attorney,
+              LoRicco &amp; Co. is my company. As a Connecticut attorney,
               MBA, and software engineer, I rebuild outdated websites, ship web
               and iPhone apps, help teams put AI to work, and take on technical
               and legal consulting for law firms.

@@ -37,7 +37,7 @@ const geistMono = Geist_Mono({
 
 const TITLE = "Websites, Apps, and AI in New Haven, CT | LoRicco & Co.";
 const DESCRIPTION =
-  "Solo practice of Richard T. LoRicco, a Connecticut attorney, MBA, and software engineer in New Haven building websites, apps, and AI systems for law firms and small businesses.";
+  "Company of Richard T. LoRicco, a Connecticut attorney, MBA, and software engineer in New Haven building websites, apps, and AI systems for law firms and small businesses.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://loriccoandco.com"),
