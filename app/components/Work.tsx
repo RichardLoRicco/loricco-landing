@@ -51,7 +51,7 @@ const projects: Project[] = [
     fullPageAlt:
       "Top of the loriccolaw.com homepage, headed Three generations of New Haven attorneys, above a photo of the firm's attorneys",
     description:
-      "General practice law firm in New Haven since 1956, where I'm an attorney (a separate business from LoRicco & Co.). Rebuilt the legacy site in English and Spanish while preserving existing URLs, added local town pages, and launched a legal blog with every post reviewed by an attorney at the firm.",
+      "General practice law firm in New Haven since 1956, where I'm an attorney (a separate business from LoRicco & Co.). Rebuilt the legacy site in English and Spanish while preserving existing URLs, added local town pages, and launched a legal blog of statute- and case-cited articles that I write and review as an attorney at the firm, built to answer the questions Connecticut clients actually search.",
     lighthouseNote:
       "Mobile Lighthouse (Oct 2026): 99 Performance · 100 Accessibility · 100 Best Practices · 100 SEO",
     details: [

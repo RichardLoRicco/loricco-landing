@@ -38,11 +38,12 @@ export const services: Service[] = [
       "Website rebuilds for law firms and local businesses, plus custom web and iPhone apps. Domain, code, content, and developer accounts stay in your name.",
     highlights: [
       "SEO-safe rebuilds that inventory and preserve existing URLs and search rankings",
-      "Ongoing hosting, regular publishing, local SEO, and AI-search visibility",
+      "Ongoing hosting, local SEO, and AI-search visibility",
+      "For law firms: attorney-written legal articles cited to primary sources and drafted with attorney-advertising rules in mind, built for search visibility and ready for your firm's review before publishing",
       "Custom web and iPhone apps, including App Store review and launch",
     ],
     description:
-      "Website rebuilds for law firms and local businesses, plus custom web and iPhone apps. Every rebuild starts with an inventory of existing URLs and search rankings so equity is preserved, followed by optional ongoing maintenance, content publishing, local SEO, and AI-search visibility. For iPhone apps, I handle App Store review and launch. Domain, code, content, and developer accounts stay in your name.",
+      "Website rebuilds for law firms and local businesses, plus custom web and iPhone apps. Every rebuild starts with an inventory of existing URLs and search rankings so equity is preserved, followed by optional ongoing maintenance, local SEO, AI-search visibility, and regular publishing. For law firms, that includes attorney-written legal articles cited to primary sources and drafted with attorney-advertising rules in mind, ready for your firm's review before publishing. For iPhone apps, I handle App Store review and launch. Domain, code, content, and developer accounts stay in your name.",
     seeAlso: { href: "/apps", label: "View shipped apps" },
   },
   {

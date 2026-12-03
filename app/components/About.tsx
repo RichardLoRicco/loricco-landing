@@ -42,8 +42,9 @@ export default function About() {
                 unclear positioning, lost URLs during a redesign, stale content,
                 weak local search, and no repeatable way to keep pages current.
                 Working across law, business, and software engineering lets me
-                address the technical build, the content, and the compliance
-                details together instead of handing them off to separate vendors.
+                handle the technical build, the content, and the
+                attorney-advertising rules for law firms together instead of
+                handing pieces off to separate vendors.
               </p>
               <p>
                 I am admitted to practice law in Connecticut and also practice at
