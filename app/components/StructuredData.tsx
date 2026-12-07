@@ -67,7 +67,7 @@ export default function StructuredData() {
         "@id": `${SITE}/#richard`,
         name: "Richard T. LoRicco",
         jobTitle: "CEO and Founder; Attorney, MBA, and software engineer",
-        image: `${SITE}/portrait-bw.jpg`,
+        image: `${SITE}/portrait.jpg`,
         url: "https://www.richardloricco.com",
         worksFor: { "@id": `${SITE}/#business` },
         sameAs: [

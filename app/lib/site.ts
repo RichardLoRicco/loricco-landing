@@ -21,5 +21,5 @@ export const AUTHOR = {
   name: "Richard T. LoRicco",
   jobTitle: "CEO & Founder: Attorney (LL.M., J.D., MBA) and Software Engineer",
   url: "https://www.richardloricco.com",
-  image: `${SITE_ORIGIN}/portrait-bw.jpg`,
+  image: `${SITE_ORIGIN}/portrait.jpg`,
 } as const;

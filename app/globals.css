@@ -528,14 +528,11 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* =============================================================
-   Hero portrait blending on paper
+   Hero portrait: the photo carries its own studio backdrop, so it
+   is shown as-is; dark mode only takes the glare off it.
    ============================================================= */
-.portrait-photo {
-  mix-blend-mode: multiply;
-}
 [data-theme="dark"] .portrait-photo {
-  mix-blend-mode: normal;
-  filter: contrast(0.95) brightness(0.92);
+  filter: contrast(0.95) brightness(0.88);
 }
 
 /* =============================================================

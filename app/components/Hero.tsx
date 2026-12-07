@@ -51,7 +51,7 @@ export default function Hero() {
           <figure className="w-[220px] sm:w-[240px] lg:w-[260px] lg:justify-self-end">
             <div className="overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)] shadow-[var(--shadow-sm)]">
               <Image
-                src="/portrait-bw.jpg"
+                src="/portrait.jpg"
                 alt="Richard T. LoRicco, principal of LoRicco & Co."
                 width={800}
                 height={1000}
