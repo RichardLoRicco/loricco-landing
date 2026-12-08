@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
+import FeaturedPhones from "./FeaturedPhones";
 import {
   apps,
   counts,
@@ -144,20 +145,6 @@ function DevRow({ app }: { app: StudioApp }) {
           <AppLinks app={app} />
         </div>
       </div>
-    </div>
-  );
-}
-
-function Phone({ src, alt }: { src: string; alt: string }) {
-  return (
-    <div className="relative aspect-[1320/2868] overflow-hidden rounded-[18%/8.3%] border-[5px] border-(--ft-bezel) bg-(--ft-bezel) shadow-[0_24px_48px_-16px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.08)]">
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes="(min-width: 1024px) 220px, 30vw"
-        className="rounded-[15%/7%] object-cover"
-      />
     </div>
   );
 }
@@ -321,21 +308,11 @@ function Featured({ app }: { app: StudioApp }) {
         </div>
 
         {shots.length >= 3 && (
-          <div
-            className="relative mx-auto flex w-full max-w-[520px] items-center justify-center lg:max-w-none"
-            aria-label={`${app.name} screenshots`}
-            role="group"
-          >
-            <div className="relative z-0 -mr-[9%] w-[31%] origin-bottom-right translate-y-[16px] -rotate-[6deg]">
-              <Phone src={shots[1].src} alt={shots[1].alt} />
-            </div>
-            <div className="relative z-10 w-[38%]">
-              <Phone src={shots[0].src} alt={shots[0].alt} />
-            </div>
-            <div className="relative z-0 -ml-[9%] w-[31%] origin-bottom-left translate-y-[16px] rotate-[6deg]">
-              <Phone src={shots[2].src} alt={shots[2].alt} />
-            </div>
-          </div>
+          <FeaturedPhones
+            shots={shots}
+            label={`${app.name} screenshots`}
+            bezel={theme.bezel}
+          />
         )}
       </div>
     </article>
