@@ -9,7 +9,7 @@ export default function Hero() {
       className="py-16 md:py-24 lg:py-28"
     >
       <div className="page-gutter">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
           <div>
             <p className="eyebrow-label animate-enter">
               Richard T. LoRicco &middot; New Haven, Connecticut
@@ -48,16 +48,17 @@ export default function Hero() {
             </div>
           </div>
 
-          <figure className="w-[220px] sm:w-[240px] lg:w-[260px] lg:justify-self-end">
-            <div className="overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)] shadow-[var(--shadow-sm)]">
+          <figure className="hero-portrait lg:justify-self-end">
+            <div className="hero-portrait-frame">
+              <div className="hero-portrait-tile" aria-hidden="true" />
               <Image
-                src="/portrait.jpg"
+                src="/portrait-cutout.webp"
                 alt="Richard T. LoRicco, principal of LoRicco & Co."
-                width={800}
-                height={1000}
-                sizes="(min-width: 1024px) 260px, 240px"
+                width={1000}
+                height={1250}
+                sizes="(min-width: 1024px) 320px, 240px"
                 priority
-                className="portrait-photo aspect-[4/5] w-full object-cover"
+                className="hero-portrait-img"
               />
             </div>
             <figcaption className="mt-3 text-sm text-[var(--text-muted)]">

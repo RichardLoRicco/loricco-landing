@@ -528,11 +528,47 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* =============================================================
-   Hero portrait: the photo carries its own studio backdrop, so it
-   is shown as-is; dark mode only takes the glare off it.
+   Hero portrait: a transparent cutout standing in a theme-coloured
+   tile. The tile follows the light/dark tokens, and the head rises
+   above its top edge.
+
+   Two knobs set the whole look:
+     --portrait-width  how large the figure is
+     --portrait-rise   how far down the tile starts, as a share of
+                       the photo's height (hair starts at about 7%,
+                       the hairline at 17%, the eyes at 35%)
    ============================================================= */
-[data-theme="dark"] .portrait-photo {
-  filter: contrast(0.95) brightness(0.88);
+.hero-portrait {
+  --portrait-width: 240px;
+  --portrait-rise: 20%;
+  width: var(--portrait-width);
+}
+@media (min-width: 1024px) {
+  .hero-portrait { --portrait-width: 320px; }
+}
+
+.hero-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.hero-portrait-tile {
+  position: absolute;
+  inset: var(--portrait-rise) 0 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-subtle);
+}
+
+/* The cutout's shoulders run to the photo's left, right, and bottom
+   edges, so the bottom corners are clipped to the tile's radius while
+   the top stays open for the head. */
+.hero-portrait-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 round 0 0 var(--radius-card) var(--radius-card));
 }
 
 /* =============================================================
