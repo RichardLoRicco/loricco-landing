@@ -1,7 +1,8 @@
 import { authoredPosts } from "./authored.generated";
-import type { Post } from "./schema";
+import type { Post, PostServiceSlug } from "./schema";
 
-export type { Post, PostFAQ } from "./schema";
+export type { Post, PostFAQ, PostHeading, PostServiceSlug } from "./schema";
+export { VALID_SERVICE_SLUGS } from "./schema";
 
 /** Every published post, newest first. The generator sorts them. */
 export function getAllPosts(): readonly Post[] {
@@ -18,6 +19,11 @@ export function getSeriesPosts(post: Post): readonly Post[] {
   return [...authoredPosts]
     .filter((p) => p.series === post.series)
     .sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+}
+
+/** Published posts linked to a given /services/<slug> page, newest first. */
+export function getPostsForService(serviceSlug: PostServiceSlug): readonly Post[] {
+  return authoredPosts.filter((post) => post.serviceSlugs?.includes(serviceSlug));
 }
 
 /** The newest date across all posts, for the index's lastModified. */

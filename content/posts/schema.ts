@@ -3,6 +3,20 @@
   authored.generated.ts by scripts/generate-posts.mjs. The same shape the
   LoRicco Law site uses, trimmed for a single-author studio blog.
 */
+export const VALID_SERVICE_SLUGS = [
+  "websites-and-ai",
+  "law-firm-consulting",
+  "startups",
+] as const;
+
+export type PostServiceSlug = (typeof VALID_SERVICE_SLUGS)[number];
+
+export type PostHeading = {
+  id: string;
+  text: string;
+  depth: 2 | 3;
+};
+
 export type PostFAQ = {
   question: string;
   /** Plain text, used by the FAQPage JSON-LD. */
@@ -32,10 +46,14 @@ export type Post = {
   /** A named run of related posts, e.g. the Practice Book §4-9 series. */
   series?: string;
   tags: readonly string[];
+  /** Service page slugs under /services/* where this post appears in Related writing. */
+  serviceSlugs?: readonly PostServiceSlug[];
   /** The YouTube explainer this post is the written twin of, once it exists. */
   videoUrl?: string;
   /** Body word count, for the reading-time line. */
   wordCount: number;
+  /** Extracted H2/H3 headings with slug IDs matching anchors inside bodyHtml. */
+  headings: readonly PostHeading[];
   bodyHtml: string;
   faqs?: readonly PostFAQ[];
 };

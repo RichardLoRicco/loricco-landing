@@ -10,6 +10,9 @@ tags:
   - "Practice"
   - "Agents"
   - "Bookkeeping"
+serviceSlugs:
+  - "websites-and-ai"
+  - "startups"
 faqs:
   - question: "Does Claude file your taxes?"
     answer: "No. For Connecticut sales tax, Claude checks QuickBooks and fills in the state return in the state's portal, but it doesn't submit it. I review the return, and then I submit and pay it myself. It hasn't prepared or filed my income taxes. On that side, all it does is keep QuickBooks current."

@@ -6,8 +6,10 @@ import Footer from "./Footer";
 import Reveal from "./Reveal";
 import SiteFrame from "./SiteFrame";
 import { liveApps, apps, counts, spell } from "../lib/apps";
+import { formatShortDate, readingTime } from "../lib/dates";
 import { projects } from "../lib/projects";
 import { engagementSteps, services, type Service } from "../lib/services";
+import { getPostsForService, type Post } from "@/content/posts";
 import {
   BUSINESS_ID,
   DEFAULT_OG_IMAGE,
@@ -399,8 +401,79 @@ function ServiceStructuredData({ service }: { service: Service }) {
   );
 }
 
+function RelatedWriting({ posts }: { posts: readonly Post[] }) {
+  if (posts.length === 0) return null;
+
+  return (
+    <section
+      aria-labelledby="related-writing-heading"
+      className="section-band"
+    >
+      <div className="page-gutter">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="eyebrow-label">Related writing</p>
+            <h2 id="related-writing-heading" className="mt-2 balance">
+              Working notes on this work
+            </h2>
+          </div>
+          <Link href="/blog" className="link-accent text-sm font-medium">
+            All working notes &rarr;
+          </Link>
+        </div>
+
+        <ol className="post-ledger mt-10" aria-label="Related working notes">
+          {posts.map((post, i) => (
+            <li key={post.slug}>
+              <Reveal delay={i * 40}>
+                <article className="post-row">
+                  <div className="post-row-when">
+                    <time className="meta" dateTime={post.publishedAt}>
+                      {formatShortDate(post.publishedAt)}
+                    </time>
+                    <span className="meta">{readingTime(post.wordCount)}</span>
+                  </div>
+                  <div>
+                    {post.series && (
+                      <p className="eyebrow-label mb-2">{post.series}</p>
+                    )}
+                    <h3 className="post-row-title">
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="post-row-link"
+                      >
+                        {post.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)] pretty">
+                      {post.description}
+                    </p>
+                  </div>
+                  <div className="post-row-tags">
+                    <p className="post-row-tags-label text-xs text-[var(--text-muted)]">
+                      Topics
+                    </p>
+                    <ul className="tag-list" aria-label="Tags">
+                      {post.tags.map((tag) => (
+                        <li key={tag} className="tag-item">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 export default function ServicePage({ service }: { service: Service }) {
   const otherServices = services.filter((s) => s.slug !== service.slug);
+  const relatedPosts = getPostsForService(service.slug);
 
   return (
     <>
@@ -545,6 +618,9 @@ export default function ServicePage({ service }: { service: Service }) {
         {service.proofKind === "websites" && <WebsitesProof />}
         {service.proofKind === "startups" && <StartupsProof />}
         {service.proofKind === "counsel" && <CounselProof />}
+
+        {/* Related writing (hidden when no posts match this service) */}
+        <RelatedWriting posts={relatedPosts} />
 
         {/* How an engagement starts */}
         <section
