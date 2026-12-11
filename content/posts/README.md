@@ -29,8 +29,12 @@ Optional:
 
 - `updatedAt`: `YYYY-MM-DD`. Equal to `publishedAt` on first publish; bump it
   only for a substantive revision (a later date renders "Updated").
-- `series`: a name shared by related posts. The post page lists the series in
-  order in its sidebar.
+- `series`: a name shared by related posts. When two or more posts share a
+  series, the post page renders ordered series navigation in the sidebar and
+  footer, and the `/blog` index adds series filtering.
+- `serviceSlugs`: optional list of service page slugs where this post should
+  appear under "Related writing". Allowed values match `/services/*`:
+  `websites-and-ai`, `law-firm-consulting`, `startups`.
 - `videoUrl`: the YouTube explainer the post is the written twin of, once it
   is up. Shown as "Watch" in the sidebar and as `video` in the JSON-LD.
 - `faqs`: a list of `question` / `answer` pairs. Answers are Markdown; the
@@ -39,11 +43,28 @@ Optional:
 
 ## Body rules
 
-Supported Markdown: paragraphs, `##` and `###` headings, lists, blockquotes,
-bold, italic, inline code, links, line breaks. Anything else fails the build.
+Supported Markdown: paragraphs, `##` and `###` headings, ordered and unordered
+lists, blockquotes, GitHub-style callouts, fenced code blocks, GFM tables,
+images, bold, italic, inline code, links, and line breaks. Anything else
+(including raw HTML, task lists, or unsupported heading depths) fails the build.
 
-- Internal links have no trailing slash (`/blog/some-post`, `/#services`).
-- External links use `https`, `http`, `mailto`, or `tel`.
+- **Headings & Table of Contents:** `##` and `###` headings automatically
+  receive stable slug `id` attributes, anchor links, and a desktop sticky Table
+  of Contents in the post sidebar.
+- **Fenced code blocks:** use standard triple backticks with an optional
+  language tag (`ts`, `js`, `bash`, `text`, etc.). Language tags must use
+  alphanumeric characters, `_`, `+`, or `-`.
+- **GFM tables:** standard Markdown pipe tables are supported and wrapped in a
+  horizontally scrollable container on narrow screens.
+- **Callouts:** start a blockquote with `> [!NOTE]`, `> [!TIP]`, or
+  `> [!WARNING]` on its own line to render a styled callout block. Regular
+  blockquotes without a marker render as standard quotations.
+- **Images:** use `![descriptive alt text](/path/to/image.png)` (or an optional
+  title `![alt](/img.png "Caption")` to render a figure caption). Non-empty alt
+  text is required. Paths must be local files under `public/` (no `..` or `//`)
+  or `https://` URLs with a standard image extension.
+- **Links:** internal links have no trailing slash (`/blog/some-post`,
+  `/#services`). External links use `https`, `http`, `mailto`, or `tel`.
 - Do not write the general-information line into the body; the template
   renders it after every post and the generator rejects a body that repeats it.
 - Attorney-advertising posture applies to every post: no results claims

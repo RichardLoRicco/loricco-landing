@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import BlogLedger from "../components/BlogLedger";
 import Footer from "../components/Footer";
 import PageChrome from "../components/PageChrome";
-import { formatShortDate, readingTime } from "../lib/dates";
 import {
   BUSINESS_ID,
   DEFAULT_OG_IMAGE,
@@ -43,6 +42,15 @@ export const metadata: Metadata = {
 
 export default function BlogIndex() {
   const posts = getAllPosts();
+  const ledgerPosts = posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    publishedAt: post.publishedAt,
+    wordCount: post.wordCount,
+    series: post.series,
+    tags: post.tags,
+  }));
 
   return (
     <>
@@ -69,49 +77,7 @@ export default function BlogIndex() {
             </a>
           </div>
 
-          {posts.length === 0 ? (
-            <p className="mt-12 text-sm text-[var(--text-muted)]">
-              Nothing published yet.
-            </p>
-          ) : (
-            <ol className="post-ledger mt-12" aria-label="Posts, newest first">
-              {posts.map((post) => (
-                <li key={post.slug}>
-                  <article className="post-row">
-                    <div className="post-row-when">
-                      <time className="meta" dateTime={post.publishedAt}>
-                        {formatShortDate(post.publishedAt)}
-                      </time>
-                      <span className="meta">{readingTime(post.wordCount)}</span>
-                    </div>
-                    <div>
-                      {post.series && (
-                        <p className="eyebrow-label mb-2">{post.series}</p>
-                      )}
-                      <h2 className="post-row-title">
-                        <Link href={`/blog/${post.slug}`} className="post-row-link">
-                          {post.title}
-                        </Link>
-                      </h2>
-                      <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)] pretty">
-                        {post.description}
-                      </p>
-                    </div>
-                    <div className="post-row-tags">
-                      <p className="text-xs text-[var(--text-muted)]">Topics</p>
-                      <ul className="tag-list" aria-label="Tags">
-                        {post.tags.map((tag) => (
-                          <li key={tag} className="tag-item">
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ol>
-          )}
+          <BlogLedger posts={ledgerPosts} />
         </section>
       </main>
       <Footer />

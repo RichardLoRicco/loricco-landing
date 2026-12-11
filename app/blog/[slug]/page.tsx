@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import Footer from "../../components/Footer";
 import PageChrome from "../../components/PageChrome";
 import PostDisclaimer from "../../components/PostDisclaimer";
+import PostToc from "../../components/PostToc";
+import CopyLinkButton from "../../components/CopyLinkButton";
 import {
   formatDisplayDate,
   hasSubstantiveUpdate,
@@ -13,7 +15,6 @@ import {
 import {
   AUTHOR,
   BUSINESS_ID,
-  DEFAULT_OG_IMAGE,
   EMAIL,
   PERSON_ID,
   SITE_NAME,
@@ -56,13 +57,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       tags: [...post.tags],
       siteName: SITE_NAME,
       locale: "en_US",
-      images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: post.metaTitle,
       description: post.metaDescription,
-      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -73,10 +72,17 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const series = getSeriesPosts(post);
+  const seriesIndex = series.findIndex((p) => p.slug === post.slug);
+  const prevInSeries = seriesIndex > 0 ? series[seriesIndex - 1] : undefined;
+  const nextInSeries =
+    seriesIndex >= 0 && seriesIndex < series.length - 1
+      ? series[seriesIndex + 1]
+      : undefined;
   const all = getAllPosts();
   const index = all.findIndex((p) => p.slug === post.slug);
   const newer = index > 0 ? all[index - 1] : undefined;
   const older = index < all.length - 1 ? all[index + 1] : undefined;
+  const canonicalUrl = absoluteUrl(`/blog/${post.slug}`);
 
   return (
     <>
@@ -100,7 +106,12 @@ export default async function BlogPostPage({ params }: Props) {
                 <>
                   <li aria-hidden="true">/</li>
                   <li aria-current="page" className="text-[var(--text-secondary)]">
-                    {post.series}
+                    <Link
+                      href={`/blog?series=${encodeURIComponent(post.series)}`}
+                      className="hover:text-[var(--text-primary)]"
+                    >
+                      {post.series}
+                    </Link>
                   </li>
                 </>
               )}
@@ -141,11 +152,15 @@ export default async function BlogPostPage({ params }: Props) {
                 <dt className="text-xs text-[var(--text-muted)]">Length</dt>
                 <dd>{readingTime(post.wordCount)}</dd>
               </div>
+              <div className="post-byline-actions">
+                <CopyLinkButton url={canonicalUrl} />
+              </div>
             </dl>
           </header>
 
           <div className="post-layout">
             <aside className="post-aside">
+              <PostToc headings={post.headings} variant="desktop" />
               {post.videoUrl && (
                 <div className="post-aside-block">
                   <p className="text-xs font-medium text-[var(--text-muted)]">Watch</p>
@@ -190,8 +205,13 @@ export default async function BlogPostPage({ params }: Props) {
                 </p>
                 <ul className="tag-list" aria-label="Tags">
                   {post.tags.map((tag) => (
-                    <li key={tag} className="tag-item">
-                      {tag}
+                    <li key={tag}>
+                      <Link
+                        href={`/blog?tag=${encodeURIComponent(tag)}`}
+                        className="tag-item tag-item-btn inline-block"
+                      >
+                        {tag}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -199,10 +219,56 @@ export default async function BlogPostPage({ params }: Props) {
             </aside>
 
             <div className="post-body">
+              <PostToc headings={post.headings} variant="mobile" />
               <div
                 className="blog-prose"
                 dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
               />
+              {series.length > 1 && post.series && (
+                <nav
+                  aria-label={`Series: ${post.series}`}
+                  className="post-series-nav"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="eyebrow-label">{post.series}</p>
+                    <p className="meta">
+                      Part {seriesIndex + 1} of {series.length}
+                    </p>
+                  </div>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    {prevInSeries ? (
+                      <Link
+                        href={`/blog/${prevInSeries.slug}`}
+                        className="post-series-card"
+                      >
+                        <span className="text-xs text-[var(--text-muted)]">
+                          &larr; Previous in series
+                        </span>
+                        <span className="post-series-card-title">
+                          {prevInSeries.title}
+                        </span>
+                      </Link>
+                    ) : (
+                      <span />
+                    )}
+                    {nextInSeries ? (
+                      <Link
+                        href={`/blog/${nextInSeries.slug}`}
+                        className="post-series-card sm:items-end sm:text-right"
+                      >
+                        <span className="text-xs text-[var(--text-muted)]">
+                          Next in series &rarr;
+                        </span>
+                        <span className="post-series-card-title">
+                          {nextInSeries.title}
+                        </span>
+                      </Link>
+                    ) : (
+                      <span />
+                    )}
+                  </div>
+                </nav>
+              )}
               <PostFAQs faqs={post.faqs} />
               <PostDisclaimer />
               <div className="post-contact">
@@ -319,7 +385,7 @@ function PostStructuredData({ post }: { post: Post }) {
         headline: post.title,
         description: post.description,
         url,
-        image: `${SITE_ORIGIN}${DEFAULT_OG_IMAGE.url}`,
+        image: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
         datePublished: toIsoDate(post.publishedAt).toISOString(),
         dateModified: toIsoDate(post.updatedAt ?? post.publishedAt).toISOString(),
         wordCount: post.wordCount,
