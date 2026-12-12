@@ -57,6 +57,11 @@ export default function Work() {
                     ))}
                   </dl>
 
+                  {project.host === "loriccolaw.com" && (
+                    <Link href="/work/loricco-law" className="link-accent mt-4 inline-block text-sm font-medium">
+                      Read the Google Search case study &rarr;
+                    </Link>
+                  )}
                   {project.lighthouseNote && (
                     <p className="meta mt-4">{project.lighthouseNote}</p>
                   )}

@@ -7,7 +7,7 @@ import { absoluteUrl } from "./lib/site";
 // Static pages keep a stable "last meaningfully revised" date rather than the
 // build time, so a blog deploy does not restamp them. Bump a date by hand when
 // that page's copy actually changes.
-const HOME_REVISED = new Date("2026-12-02T00:00:00Z");
+const HOME_REVISED = new Date("2026-12-12T00:00:00Z");
 const SERVICES_REVISED = new Date("2026-12-02T00:00:00Z");
 const APPS_REVISED = new Date("2026-12-02T00:00:00Z");
 
@@ -21,6 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: HOME_REVISED,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: absoluteUrl("/work/loricco-law"),
+      lastModified: toIsoDate("2026-12-12"),
     },
     ...services.map((service) => ({
       url: absoluteUrl(service.href),
