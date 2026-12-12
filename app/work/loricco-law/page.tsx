@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [DEFAULT_OG_IMAGE.url] },
 };
 
-// Both charts share the same scale. Each row is relative to its own prior period.
+// Each metric is indexed to its own prior period. Both charts share a zero origin.
 const scale = 2.6;
 const search = [
   ["Search impressions", 2.22],
-  ["Google Search clicks", 2.41],
+  ["Search clicks", 2.41],
 ] as const;
 const devices = [
   ["Mobile", 2.38],
@@ -41,38 +41,37 @@ function GrowthChart({ rows, compact = false }: {
   compact?: boolean;
 }) {
   return (
-    <div>
-      <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--text-secondary)]">
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="size-3 bg-[var(--text-muted)]" />
-          Previous period (1×)
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="size-3 bg-[var(--accent)]" />
-          Increase
-        </span>
-      </p>
-      <dl className="mt-4 space-y-4">
-        {rows.map(([label, multiple]) => (
-          <div key={label} className={compact
-            ? "grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1"
-            : "grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-1 md:grid-cols-[12rem_1fr_7rem]"}>
-            <dt>{label}</dt>
-            <dd className={compact
-              ? "font-display text-right text-2xl leading-tight tabular text-[var(--accent)]"
-              : "font-display text-right text-3xl leading-tight tabular text-[var(--accent)] md:col-start-3 md:text-4xl"}>
-              {multiple.toFixed(2)}×
-              <span className="sr-only"> the previous period</span>
-            </dd>
-            <dd aria-hidden="true" className={compact
-              ? "col-span-2 flex h-3 overflow-hidden rounded-sm bg-[var(--surface-subtle)]"
-              : "col-span-2 flex h-5 overflow-hidden rounded-sm bg-[var(--surface-subtle)] md:col-span-1 md:col-start-2 md:row-start-1 md:h-6"}>
-              <span className="border-r-2 border-[var(--background)] bg-[var(--text-muted)]" style={{ width: (100 / scale) + "%" }} />
-              <span className="bg-[var(--accent)]" style={{ width: ((multiple - 1) * 100 / scale) + "%" }} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+    <div className={compact ? "mt-5 grid gap-6" : "my-6 grid gap-6 min-[840px]:grid-cols-2 min-[840px]:gap-14"}>
+      {rows.map(([label, multiple]) => (
+        <figure key={label} className="border-t border-[var(--border-strong)] pt-4">
+          <figcaption className="flex flex-wrap items-center justify-between gap-2">
+            <span className={compact ? "font-display text-xl" : "font-display text-lg min-[360px]:text-xl sm:text-2xl"}>
+              {label}
+            </span>
+            <strong className={`font-display font-medium leading-tight tracking-tight text-[var(--accent)] tabular ${
+              compact ? "text-3xl" : "text-3xl sm:text-[2.75rem]"
+            }`}>
+              +{Math.round((multiple - 1) * 100)}%
+            </strong>
+          </figcaption>
+          <dl className="mt-3 space-y-3">
+            {[
+              { period: "Previous 3 months", value: 1, color: "bg-[var(--text-muted)]" },
+              { period: "Sep 11 – Dec 10", value: multiple, color: "bg-[var(--accent)]" },
+            ].map(({ period, value, color }) => (
+              <div key={period} className="grid grid-cols-[1fr_auto] gap-y-1 text-sm text-[var(--text-secondary)]">
+                <dt>{period}</dt>
+                <dd className="font-medium tabular">{value}×</dd>
+                <dd
+                  aria-hidden="true"
+                  className={`col-span-2 rounded-sm ${color} ${compact ? "h-3.5" : "h-4 sm:h-5"}`}
+                  style={{ width: (value / scale) * 100 + "%" }}
+                />
+              </div>
+            ))}
+          </dl>
+        </figure>
+      ))}
     </div>
   );
 }
@@ -120,17 +119,18 @@ export default function LawFirmCaseStudy() {
           </header>
 
           <section aria-labelledby="results" className="mt-9 border-y border-[var(--border-strong)] py-7">
-            <h2 id="results" className="text-2xl">More appearances in Google. More clicks to the firm.</h2>
+            <h2 id="results" className="text-[1.625rem] md:text-[2.125rem]">
+              Google Search impressions and clicks more than doubled
+            </h2>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
               September 11 through December 10, 2026, compared with the previous three months.
               Both periods followed the May rebuild.
             </p>
             <GrowthChart rows={search} />
-            <p className="mt-5 max-w-[80ch] leading-relaxed text-[var(--text-secondary)]">
-              A larger share of those appearances also led to a click.
-              The firm’s click-through rate rose <strong>8.4%</strong> relative to the previous period.
+            <p className="border-t border-[var(--border-strong)] pt-4 text-sm text-[var(--text-secondary)]">
+              The firm’s click-through rate also rose <strong>8.4%</strong> relative to the previous period.
             </p>
-            <p className="mt-3 text-sm text-[var(--text-muted)]">
+            <p className="mt-1 text-sm text-[var(--text-muted)]">
               Google Search Console · Web results · All countries and devices
             </p>
           </section>
@@ -190,7 +190,7 @@ export default function LawFirmCaseStudy() {
 
             <aside aria-labelledby="device" className="border-t border-[var(--border-strong)] pt-5">
               <h2 id="device" className="text-2xl">Search clicks by device</h2>
-              <p className="mt-2 text-sm text-[var(--text-secondary)]">Same three-month comparison</p>
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">Each pair compares clicks on the same type of device across the two periods.</p>
               <GrowthChart rows={devices} compact />
               <h3 className="mt-8 border-t border-[var(--rule-color)] pt-5 text-xl">Mobile performance</h3>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
